@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+/*
+  Colours are named by purpose (surface, ink, brand), not by shade, so a screen never says "dark:..." anywhere.
+  The <html data-theme="light | dark | system"> attribute is written by the server from the cookie,
+  so the right theme is in the first byte of HTML and there is no flash of the wrong colours.
+  All text pairs below were checked for WCAG AA contrast (4.5:1), field borders for 3:1.
+*/
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #1d2733;
+  --ink-soft: #566274;
+  --line: #c9c6bb; /* dividers */
+  --line-strong: #7a7769; /* borders of inputs and buttons */
+  --brand: #0f6b5c;
+  --brand-ink: #ffffff;
+  --danger: #b3261e;
+  --focus: #1a5fd0;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11161c;
+  --surface: #1a222b;
+  --ink: #eef1f4;
+  --ink-soft: #a3afbd;
+  --line: #3a4756;
+  --line-strong: #6b7a8c;
+  --brand: #3fb39c;
+  --brand-ink: #06201b;
+  --danger: #ff8a80;
+  --focus: #7aa7ff;
+}
+
+/* "Auto": follow the phone's own setting. Same values as dark. Must come after :root. */
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    color-scheme: dark;
+    --bg: #11161c;
+    --surface: #1a222b;
+    --ink: #eef1f4;
+    --ink-soft: #a3afbd;
+    --line: #3a4756;
+    --line-strong: #6b7a8c;
+    --brand: #3fb39c;
+    --brand-ink: #06201b;
+    --danger: #ff8a80;
+    --focus: #7aa7ff;
+  }
+}
+
+/* Makes the names above usable as Tailwind classes: bg-bg, bg-surface, text-ink, border-line-strong ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
+  --font-sans: var(--font-noto), ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* A comfortable minimum touch size (48px) for every button and link. */
+@utility tap {
+  min-height: 3rem;
+  min-width: 3rem;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6; /* Devanagari needs more line height than Latin */
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

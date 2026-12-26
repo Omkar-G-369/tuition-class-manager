@@ -1,0 +1,62 @@
+{
+  "Common": {
+    "appName": "ClassPro",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Auto"
+  },
+  "Home": {
+    "tagline": "Simple class management for tuition teachers",
+    "setupOk": "Setup is working. Language and theme are saved on this phone."
+  },
+  "Login": {
+    "title": "Sign in",
+    "subtitle": "For tuition class owners and teachers",
+    "google": "Continue with Google",
+    "opening": "Opening Google…",
+    "authFailed": "Sign-in did not work. Please try again.",
+    "startFailed": "Could not start sign-in. Check your internet and try again.",
+    "staffOnly": "Parents cannot sign in yet."
+  },
+  "App": {
+    "signedIn": "You are signed in",
+    "placeholder": "Your class will appear here soon.",
+    "signOut": "Sign out",
+    "signOutAll": "Sign out on all devices"
+  },
+  "Tabs": {
+    "label": "Main menu",
+    "home": "Home",
+    "attendance": "Attendance",
+    "fees": "Fees",
+    "homework": "Homework",
+    "more": "More"
+  },
+  "CreateClass": {
+    "title": "Create Your Class",
+    "subtitle": "Give your tuition class a name. You can change it later",
+    "nameLabel": "Enter class name",
+    "namePlaceholder": "For example: Sharma Maths Classes",
+    "languageLabel": "Class language",
+    "submit": "Create class",
+    "errors": {
+      "name_required": "Please enter a class name",
+      "name_too_long": "The name is too long (120 letters at most).",
+      "name_invalid": "The name has characters that are not allowed.",
+      "language_invalid": "Please choose a language from the list.",
+      "limit_reached": "You have reached the limit for creating classes. Please try again tomorrow.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "ClassHome": {
+    "welcome": "Welcome",
+    "roleOwner": "Owner",
+    "roleTeacher": "Teacher",
+    "empty": "Students, attendance and fees will appear here as we build them."
+  },
+  "Placeholder": {
+    "soon": "This section is coming soon."
+  }
+}
