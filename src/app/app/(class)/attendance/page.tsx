@@ -1,9 +1,44 @@
-import { SectionPlaceholder } from "@/components/SectionPlaceholder";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from 'next-intl/server';
+import { Layers } from 'lucide-react';
+import Link from 'next/link';
+import { requireUser } from '@/lib/auth/auth';
+import { getMyClass } from '@/lib/classes/classes';
+import { AppHeader } from '@/components/layout/AppHeader';
+import { PageContainer } from '@/components/ui/PageContainer';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function AttendancePage() {
-
-    const t = await getTranslations('Tabs');
-
-  return <SectionPlaceholder title={t('attendance')} />
+  const { supabase, user } = await requireUser();
+  const myClass = await getMyClass();
+  const tabs = await getTranslations('Tabs');
+  const t = await getTranslations('Team');
+  if (!myClass) return null;
+  const [batches, assignments] = await Promise.all([
+    supabase.from('batches').select('id, name').eq('class_id', myClass.id).is('archived_at', null).order('name').order('id'),
+    myClass.role === 'owner'
+      ? supabase.from('batch_assignments').select('batch_id').eq('class_id', myClass.id).eq('user_id', user.id)
+      : Promise.resolve(null),
+  ]);
+  if (batches.error || assignments?.error) throw new Error('Could not load attendance batches');
+  const mine = new Set((assignments?.data ?? []).map(a => a.batch_id));
+  const rows = batches.data ?? [];
+  const section = (title: string, items: typeof rows) => items.length > 0 && (
+    <section className="flex flex-col gap-3">
+      <h2 className="type-section text-ink">{title}</h2>
+      {items.map(b => <Link key={b.id} href={`/app/attendance/${b.id}`} className="interactive-card focus-ring flex items-center gap-3 p-4">
+        <span className="icon-tile"><Layers className="size-5" aria-hidden="true" /></span>
+        <span className="break-words font-semibold text-ink">{b.name}</span>
+      </Link>)}
+    </section>
+  );
+  return <>
+    <AppHeader title={tabs('attendance')} />
+    <PageContainer>
+      {rows.length === 0 ? <EmptyState icon={<Layers className="size-6" aria-hidden="true" />} message={t('noBatches')} /> :
+        myClass.role === 'owner' ? <>
+          {section(t('myBatches'), rows.filter(b => mine.has(b.id)))}
+          {section(t('otherBatches'), rows.filter(b => !mine.has(b.id)))}
+        </> : section(t('myBatches'), rows)}
+    </PageContainer>
+  </>;
 }

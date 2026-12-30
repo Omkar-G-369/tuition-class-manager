@@ -1,0 +1,6 @@
+import { TeacherAssignments } from '@/components/TeacherAssignments';
+export default async function TeacherPage({ params, searchParams }: {
+  params: Promise<{ userId: string }>; searchParams: Promise<{ error?: string | string[]; saved?: string | string[] }>;
+}) {
+  return <TeacherAssignments target={(await params).userId} searchParams={await searchParams} />;
+}

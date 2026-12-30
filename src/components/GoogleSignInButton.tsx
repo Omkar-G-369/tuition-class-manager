@@ -2,6 +2,7 @@
 // The ONLY client component in the sign-in flow. It must run in the browser because Google sign-in
 // is a browser navigation (our CSP "form-action 'self'" would block a form posting to Google).
 import { useState } from 'react';
+import { LogIn } from 'lucide-react';
 import { createClient } from '@/lib/supabase/browser';
 import { getPublicEnv } from '@/lib/security/env';
 import { authCallbackUrl } from '@/lib/auth/safe-redirect';
@@ -31,12 +32,13 @@ export function GoogleSignInButton({ next, label, busyLabel, errorLabel }: {
         type="button"
         onClick={start}
         disabled={state === 'busy'}
-        className="tap w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-lg font-semibold text-ink disabled:opacity-60"
+        className="tap focus-ring flex w-full items-center justify-center gap-3 rounded-xl border border-line-strong bg-field px-4 py-3 text-base font-semibold text-ink transition-colors duration-150 hover:bg-brand-tint motion-reduce:transition-none active:opacity-75 disabled:opacity-60"
       >
-        {state === 'busy' ? busyLabel : label}
+        <LogIn className="size-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <span>{state === 'busy' ? busyLabel : label}</span>
       </button>
       {state === 'error' && (
-        <p role="alert" className="text-base text-danger">
+        <p role="alert" className="rounded-xl bg-danger-tint p-3 text-base text-danger">
           {errorLabel}
         </p>
       )}

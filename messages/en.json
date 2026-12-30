@@ -1,11 +1,188 @@
 {
+  "Groups": {
+    "invalidSelection": "Choose an active group from this class.",
+    "title": "Groups",
+    "intro": "Organize students into groups for filtering and attendance.",
+    "newName": "Group name",
+    "create": "Create group",
+    "rename": "Rename",
+    "archive": "Archive",
+    "count": "{count} students",
+    "empty": "No groups yet.",
+    "all": "All",
+    "none": "No group",
+    "errors": {
+      "name_taken": "A group with this name already exists.",
+      "name_invalid": "Enter a valid group name (1–40 characters).",
+      "too_many": "You can have up to 10 active groups.",
+      "in_use": "Move the students out of this group first.",
+      "not_allowed": "Only the class owner can manage groups.",
+      "unknown": "Could not save the group. Try again."
+    }
+  },
+  "AttendanceSheet": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "presentAll": "Present all shown",
+    "date": "Date",
+    "view": "View date",
+    "marked": "Marked: {marked} of {total}",
+    "batchTotal": "Batch total: {count}",
+    "unmarked": "Unmarked",
+    "present": "Present",
+    "absent": "Absent",
+    "late": "Late",
+    "leave": "Leave",
+    "save": "Save attendance",
+    "errors": {
+      "invalid": "Check the date and attendance entries.",
+      "not_allowed": "You cannot mark attendance for this batch or date.",
+      "unknown": "Could not save attendance. Try again."
+    }
+  },
+  "Profile": {
+    "title": "My profile",
+    "intro": "Set up your details for ClassPro.",
+    "name": "Name",
+    "phone": "Mobile number",
+    "phoneHelp": "Optional. Enter 7–15 digits.",
+    "email": "Email",
+    "emailHelp": "Taken from your Google account.",
+    "save": "Save profile",
+    "saving": "Saving…",
+    "errors": {
+      "name_required": "Enter your name.",
+      "name_too_long": "Name must be at most 80 characters.",
+      "name_invalid": "Name contains invalid characters.",
+      "phone_invalid": "Enter a valid mobile number.",
+      "not_signed_in": "Please sign in again.",
+      "invalid": "Check your profile details.",
+      "unknown": "Could not save your profile. Try again."
+    }
+  },
+  "Team": {
+    "teacherProfile": "Profile",
+    "teacherDetails": "Teacher details",
+    "assignBatches": "Assign batches",
+    "removeTeacherHelp": "Removing this teacher will revoke their access to this class.",
+    "saveBatches": "Save batches",
+    "savingComplete": "Batches saved.",
+    "removeTeacher": "Remove teacher",
+    "cancel": "Cancel",
+    "noBatches": "No batches yet.",
+    "profileMissing": "Profile not completed yet",
+    "call": "Call",
+    "cancelInvite": "Cancel invitation",
+    "myTeaching": "My teaching",
+    "myBatches": "My batches",
+    "otherBatches": "Other batches",
+    "revokeErrors": {"not_allowed":"Invitation not found or already used or cancelled.","not_found":"Only the class owner can cancel invitations.","unknown":"Could not cancel the invitation."},
+    "teamSummary": "Manage your teachers and invitations.",
+    "teachersTab": "Teachers",
+    "requestsTab": "Requests",
+    "title": "Teachers",
+    "moreLink": "Teachers and invitations",
+    "inviteButton": "Invite a teacher",
+    "teachers": "Teachers ({count})",
+    "noTeachers": "No teachers have joined yet.",
+    "teacherN": "Teacher {n}",
+    "joinedOn": "Joined {date}",
+    "invitations": "Invitations",
+    "noInvites": "No invitations yet.",
+    "status": {
+      "pending": "Waiting for the teacher",
+      "joined": "Joined",
+      "expired": "Expired",
+      "revoked": "Cancelled"
+    },
+    "inviteTitle": "Invite a teacher",
+    "inviteHelp": "Type the teacher's Google email exactly. The teacher must sign in with that same Google account. We give you a link to send; it works once and expires in 7 days.",
+    "email": "Teacher's Google email",
+    "createInvite": "Create invitation link",
+    "saving": "Please wait…",
+    "linkTitle": "Invitation link",
+    "linkWarning": "Copy it now. For safety we cannot show this link again.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "whatsapp": "Share on WhatsApp",
+    "another": "Invite another teacher",
+    "shareMessage": "You are invited to teach in {className} on ClassPro. Open this link and sign in with your Google account:",
+    "inviteErrors": {
+      "email_required": "Please enter the email.",
+      "email_too_long": "That email is too long.",
+      "email_invalid": "That does not look like a valid email.",
+      "not_signed_in": "Please sign in again.",
+      "not_allowed": "Only the class owner can invite teachers.",
+      "invalid_email": "That does not look like a valid email.",
+      "too_many_invites": "You have too many open invitations. Wait for some to be used or to expire.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "Join": {
+    "title": "Join as a teacher",
+    "signedInAs": "You are signed in as:",
+    "emailMustMatch": "This must be the same email the owner invited. If it is not, sign out and sign in with the right Google account.",
+    "accept": "Join the class",
+    "noInvite": "There is no invitation to accept here.",
+    "askOwner": "Ask the class owner to send you the invitation link again and open it on this phone.",
+    "errors": {
+      "invalid_invite": "This invitation is not valid for this account, or it has expired. Sign in with the invited email, or ask the owner for a new link.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "StudentProfile": {
+    "removeUnknown": "Could not remove the student. Please try again.",
+    "removeNotAllowed": "Only the class owner can remove this student.",
+    "removing": "Removing…",
+    "remove": "Remove",
+    "removeTitle": "Remove student?",
+    "removeDescription": "The student name and parent contact details will be removed from this class. Attendance, fee and marks records will be retained under Former student. This cannot be undone.",
+    "removeConfirm": "I understand and confirm this removal.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "saveChanges": "Save changes",
+    "saveAnyway": "Save anyway",
+    "editNotAllowed": "Only the class owner can edit students.",
+    "duplicateHelp": "If this is a different student, save anyway.",
+    "profile": "Student profile",
+    "edit": "Edit profile",
+    "editUnavailable": "Profile editing is coming soon.",
+    "tabsLabel": "Student records",
+    "progress": "Progress",
+    "attendance": "Attendance",
+    "fees": "Fees",
+    "details": "Details",
+    "progressUnavailable": "Progress records are not available in this view yet.",
+    "attendanceUnavailable": "Attendance records are not available in this view yet.",
+    "feesUnavailable": "Fee records are not available in this view yet.",
+    "contact": "Student details",
+    "active": "Active",
+    "inactive": "Inactive",
+    "revoked": "Revoked"
+  },
+
+    "ErrorPage": {
+      "title": "Something went wrong",
+      "message": "We couldn’t load this page. Try again or return to the home page.",
+      "retry": "Try again",
+      "home": "Go to home",
+      "reference": "Reference {reference}"
+    },
+
   "Common": {
+    "saving": "Saving…",
+    "account": "Account",
+    "back": "Back",
     "appName": "ClassPro",
     "language": "Language",
     "theme": "Theme",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "themeSystem": "Auto"
+    "themeSystem": "Auto",
+    "previous": "Previous",
+    "next": "Next",
+    "pages": "Pages",
+    "pageOf": "Page {page} of {pages}"
   },
   "Home": {
     "tagline": "Simple class management for tuition teachers",
@@ -27,6 +204,9 @@
     "signOutAll": "Sign out on all devices"
   },
   "Tabs": {
+    "myProfile": "My profile",
+    "shortAttendance": "Roll call",
+    "shortHomework": "Tasks",
     "label": "Main menu",
     "home": "Home",
     "attendance": "Attendance",
@@ -35,6 +215,7 @@
     "more": "More"
   },
   "CreateClass": {
+    "details": "Class details",
     "title": "Create Your Class",
     "subtitle": "Give your tuition class a name. You can change it later",
     "nameLabel": "Enter class name",
@@ -51,6 +232,12 @@
     }
   },
   "ClassHome": {
+    "batches": "Batches",
+    "batchHint": "Organise groups, subjects and schedules.",
+    "dashboard": "Class dashboard",
+    "quickAccess": "Quick access",
+    "students": "Students",
+    "comingSoon": "Coming soon",
     "welcome": "Welcome",
     "roleOwner": "Owner",
     "roleTeacher": "Teacher",
@@ -58,5 +245,80 @@
   },
   "Placeholder": {
     "soon": "This section is coming soon."
+  },
+  "Batches": {
+    "details": "Batch details",
+    "activeBadge": "Active",
+    "countLabel": "{active} active · {archived} archived",
+    "archivedBadge": "Archived",
+    "title": "Batches",
+    "add": "Add batch",
+    "edit": "Edit",
+    "save": "Save",
+    "archive": "Archive",
+    "unarchive": "Bring back",
+    "archivedTitle": "Archived",
+    "optional": "optional",
+    "emptyOwner": "No batches yet. A batch is a group of students, for example Std 8 Maths evening.",
+    "emptyTeacher": "No batches are assigned to you yet.",
+    "fields": {
+      "name": "Batch name",
+      "subject": "Subject",
+      "standard": "Standard",
+      "timing": "Timing"
+    },
+    "subPageTitle": {
+      "batchPage" : "{batch}"
+    },
+    "placeholders": {
+      "name": "Std 8 Maths",
+      "subject": "Maths",
+      "standard": "8th",
+      "timing": "Mon to Fri, 6 to 7 pm"
+    },
+    "errors": {
+      "required": "{field} is required.",
+      "too_long": "{field} is too long.",
+      "invalid": "{field} has characters that are not allowed.",
+      "not_allowed": "Only the class owner can do this.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "Students": {
+    "title": "Students",
+    "add": "Add student",
+    "save": "Save student",
+    "saving": "Saving…",
+    "addAnyway": "Add anyway",
+    "optional": "optional",
+    "noBatch": "No batch",
+    "emptyOwner": "No students yet. Add your first student.",
+    "emptyTeacher": "No students are in your batches yet.",
+    "formerCount": "Former students: {count}",
+    "fields": {
+      "name": "Student name",
+      "parentName": "Parent name",
+      "parentPhone": "Parent phone",
+      "batch": "Batch"
+    },
+    "draftNotice": "Use dummy students only while testing.",
+    "consentText": "I confirm that the child's parent or guardian has agreed that this class may keep the child's name and the parent's phone number. (Draft wording, to be reviewed.)",
+    "duplicateTitle": "A student with the same name and parent phone is already in this class:",
+    "duplicateHelp": "If this is a different child, tap Add anyway.",
+    "studentId": "Student ID",
+    "studentIdHelp": "The Student ID is for linking with a parent later. Share it only with the parent.",
+    "errors": {
+      "name_required": "Please enter the student's name.",
+      "name_too_long": "The name is too long (120 letters at most).",
+      "name_invalid": "The name has characters that are not allowed.",
+      "parent_name_too_long": "The parent's name is too long.",
+      "parent_name_invalid": "The parent's name has characters that are not allowed.",
+      "parent_phone_invalid": "Please enter a valid phone number (7 to 15 digits).",
+      "batch_invalid": "Please choose a batch from the list.",
+      "consent_required": "Please tick the box to confirm the parent has agreed.",
+      "not_allowed": "Only the class owner can add students.",
+      "invalid_input": "Some details were not accepted. Please check them.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }

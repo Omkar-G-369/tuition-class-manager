@@ -2,6 +2,9 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { GoogleSignInButton } from '@/components/GoogleSignInButton';
 import { PreferenceSwitchers } from '@/components/PreferenceSwitchers';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { Card } from '@/components/ui/Card';
+import { FieldError } from '@/components/ui/FieldError';
 import { createClient } from '@/lib/supabase/server';
 import { safeNextPath } from '@/lib/auth/safe-redirect';
 
@@ -10,33 +13,26 @@ type Props = { searchParams: Promise<{ next?: string | string[]; error?: string 
 export default async function LoginPage({ searchParams }: Props) {
   const sp = await searchParams;
   const next = safeNextPath(Array.isArray(sp.next) ? sp.next[0] : sp.next);
-  const hasError = (Array.isArray(sp.error) ? sp.error[0] : sp.error) === 'auth'; // fixed text only, never echoed
-
-  // already signed in: skip the login page
+  const hasError = (Array.isArray(sp.error) ? sp.error[0] : sp.error) === 'auth';
   const { data } = await (await createClient()).auth.getUser();
   if (data.user) redirect(next);
-
   const t = await getTranslations('Login');
+  const common = await getTranslations('Common');
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-4 py-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-brand">{t('title')}</h1>
-        <p className="text-lg text-ink-soft">{t('subtitle')}</p>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-5 px-4 py-8">
+      <header className="hero-panel flex flex-col items-start gap-3 p-5 sm:p-6">
+        <div className="relative z-10 flex items-center gap-3 text-brand">
+          <BrandMark /><span className="text-xl font-bold">{common('appName')}</span>
+        </div>
+        <h1 className="type-page relative z-10 text-ink">{t('title')}</h1>
+        <p className="relative z-10 text-ink-soft">{t('subtitle')}</p>
       </header>
-
-      <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4">
-        {hasError && (
-          <p role="alert" className="text-base text-danger">
-            {t('authFailed')}
-          </p>
-        )}
+      <Card className="flex flex-col gap-4">
+        {hasError && <FieldError id="login-error" message={t('authFailed')} />}
         <GoogleSignInButton next={next} label={t('google')} busyLabel={t('opening')} errorLabel={t('startFailed')} />
         <p className="text-sm text-ink-soft">{t('staffOnly')}</p>
-      </section>
-
-      <section className="rounded-2xl border border-line bg-surface p-4">
-        <PreferenceSwitchers />
-      </section>
+      </Card>
+      <PreferenceSwitchers />
     </main>
   );
 }

@@ -1,58 +1,89 @@
 @import 'tailwindcss';
 
-/*
-  Colours are named by purpose (surface, ink, brand), not by shade, so a screen never says "dark:..." anywhere.
-  The <html data-theme="light | dark | system"> attribute is written by the server from the cookie,
-  so the right theme is in the first byte of HTML and there is no flash of the wrong colours.
-  All text pairs below were checked for WCAG AA contrast (4.5:1), field borders for 3:1.
-*/
+/* Theme colours are shared by every screen, including the system dark theme. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f6f2;
+  --bg: #f3f6f5;
   --surface: #ffffff;
-  --ink: #1d2733;
-  --ink-soft: #566274;
-  --line: #c9c6bb; /* dividers */
-  --line-strong: #7a7769; /* borders of inputs and buttons */
-  --brand: #0f6b5c;
+  --ink: #172d32;
+  --ink-soft: #50656b;
+  --line: #d4dfdc;
+  --line-strong: #71847f;
+  --brand: #086b5d;
   --brand-ink: #ffffff;
-  --danger: #b3261e;
-  --focus: #1a5fd0;
+  --danger: #ad3029;
+  --focus: #1266b5;
+  --accent: #65519a;
+  --accent-tint: #eeeaf8;
+  --success: #176347;
+  --success-tint: #e1f2e8;
+  --warning: #805100;
+  --warning-tint: #fff0cf;
+  --danger-tint: #fbe9e7;
+  --brand-tint: #e0f1ec;
+  --hero-end: #f1f8f5;
+  --card-shadow: 0 2px 5px rgb(23 45 50 / 0.04), 0 8px 20px rgb(23 45 50 / 0.04);
+  --card-hover-shadow: 0 4px 10px rgb(23 45 50 / 0.08), 0 12px 24px rgb(23 45 50 / 0.06);
+  --nav-shadow: 0 -4px 16px rgb(23 45 50 / 0.06);
+  --field-bg: #f8faf9;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #11161c;
-  --surface: #1a222b;
-  --ink: #eef1f4;
-  --ink-soft: #a3afbd;
-  --line: #3a4756;
-  --line-strong: #6b7a8c;
-  --brand: #3fb39c;
-  --brand-ink: #06201b;
-  --danger: #ff8a80;
-  --focus: #7aa7ff;
+  --bg: #111a20;
+  --surface: #1b282f;
+  --ink: #edf4f2;
+  --ink-soft: #a8babd;
+  --line: #35464e;
+  --line-strong: #71858c;
+  --brand: #65d3b9;
+  --brand-ink: #082820;
+  --danger: #ff9188;
+  --focus: #85b7ff;
+  --accent: #c3afea;
+  --accent-tint: #342b46;
+  --success: #86d6ab;
+  --success-tint: #203b30;
+  --warning: #f5c46b;
+  --warning-tint: #3b2d17;
+  --danger-tint: #422723;
+  --brand-tint: #1d3b36;
+  --hero-end: #203139;
+  --card-shadow: none;
+  --card-hover-shadow: none;
+  --nav-shadow: none;
+  --field-bg: #162229;
 }
 
-/* "Auto": follow the phone's own setting. Same values as dark. Must come after :root. */
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] {
     color-scheme: dark;
-    --bg: #11161c;
-    --surface: #1a222b;
-    --ink: #eef1f4;
-    --ink-soft: #a3afbd;
-    --line: #3a4756;
-    --line-strong: #6b7a8c;
-    --brand: #3fb39c;
-    --brand-ink: #06201b;
-    --danger: #ff8a80;
-    --focus: #7aa7ff;
+    --bg: #111a20;
+    --surface: #1b282f;
+    --ink: #edf4f2;
+    --ink-soft: #a8babd;
+    --line: #35464e;
+    --line-strong: #71858c;
+    --brand: #65d3b9;
+    --brand-ink: #082820;
+    --danger: #ff9188;
+    --focus: #85b7ff;
+    --accent: #c3afea;
+    --accent-tint: #342b46;
+    --success: #86d6ab;
+    --success-tint: #203b30;
+    --warning: #f5c46b;
+    --warning-tint: #3b2d17;
+    --danger-tint: #422723;
+    --brand-tint: #1d3b36;
+    --hero-end: #203139;
+    --card-shadow: none;
+    --card-hover-shadow: none;
+    --nav-shadow: none;
+    --field-bg: #162229;
   }
 }
-
-/* Makes the names above usable as Tailwind classes: bg-bg, bg-surface, text-ink, border-line-strong ... */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -64,13 +95,126 @@
   --color-brand-ink: var(--brand-ink);
   --color-danger: var(--danger);
   --color-focus: var(--focus);
-  --font-sans: var(--font-noto), ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger-tint: var(--danger-tint);
+  --color-brand-tint: var(--brand-tint);
+  --color-field: var(--field-bg);
+  --shadow-card: var(--card-shadow);
+  --shadow-nav: var(--nav-shadow);
+  --font-sans: 'Noto Sans Devanagari', 'Nirmala UI', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* A comfortable minimum touch size (48px) for every button and link. */
 @utility tap {
   min-height: 3rem;
   min-width: 3rem;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@utility type-page {
+  font-size: clamp(1.625rem, 5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@utility type-section {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility surface-card {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+@utility interactive-card {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+  &:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--card-hover-shadow);
+  }
+}
+
+@utility hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, var(--brand-tint), var(--hero-end));
+  &::after {
+    content: "";
+    position: absolute;
+    width: 12rem;
+    height: 12rem;
+    right: -6rem;
+    top: -7rem;
+    border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5rem color-mix(in srgb, var(--brand) 5%, transparent),
+                0 0 0 3rem color-mix(in srgb, var(--brand) 4%, transparent);
+    pointer-events: none;
+  }
+}
+
+@utility field-control {
+  width: 100%;
+  min-height: 3.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.875rem;
+  background: var(--field-bg);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: border-color 150ms, background-color 150ms;
+  &::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  &:focus {
+    border-color: var(--brand);
+    background: var(--surface);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+@utility icon-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: var(--brand-tint);
+  color: var(--brand);
 }
 
 html {
@@ -89,6 +233,62 @@ body {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Native dialogs provide focus trapping and the top layer. */
+.app-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.app-modal[open] {
+  animation: modal-enter 180ms ease-out both;
+}
+
+.app-modal::backdrop {
+  background: rgb(12 25 31 / 48%);
+}
+
+.app-modal[open]::backdrop {
+  animation: backdrop-enter 180ms ease-out both;
+}
+
+.app-modal[open][data-closing='true'] {
+  animation: modal-exit 180ms ease-in both;
+}
+
+.app-modal[open][data-closing='true']::backdrop {
+  animation: backdrop-exit 180ms ease-in both;
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modal-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+
+@keyframes backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdrop-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

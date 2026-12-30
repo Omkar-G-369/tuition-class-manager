@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redirectTarget } from "@/lib/auth/safe-redirect";
-import { parseAuthCode } from "@/lib/auth/schemas";
+import { parseAuthCode } from "@/lib/auth/auth-schemas";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicEnv } from "@/lib/security/env";
 

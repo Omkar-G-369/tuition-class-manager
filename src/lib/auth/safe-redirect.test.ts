@@ -3,7 +3,7 @@ import { DEFAULT_NEXT, authCallbackUrl, redirectTarget, safeNextPath } from './s
 
 describe('safeNextPath', () => {
   it('accepts every allowlisted path unchanged', () => {
-    for (const p of ['/app', '/app/new-class', '/app/attendance', '/app/fees', '/app/homework', '/app/more']) {
+    for (const p of ['/app', '/app/profile', '/app/new-class', '/app/attendance', '/app/fees', '/app/homework', '/app/more', '/app/team', '/join/accept']) {
       expect(safeNextPath(p)).toBe(p);
     }
   });

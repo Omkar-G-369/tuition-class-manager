@@ -1,0 +1,1 @@
+export const NO_CONTROL_CHARS = /^[^\u0000-\u001F\u007F-\u009F]*$/;

@@ -2,7 +2,7 @@
 import { cookies, headers } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 import { LOCALE_COOKIE, localeFromAcceptLanguage } from '@/lib/preferences/preferences';
-import { localeSchema } from '@/lib/auth/schemas';
+import { localeSchema } from '@/lib/preferences/preference-schemas';
 
 export default getRequestConfig(async () => {
   const saved = (await cookies()).get(LOCALE_COOKIE)?.value;

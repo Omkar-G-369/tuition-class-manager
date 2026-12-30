@@ -1,12 +1,17 @@
-import { getTranslations } from "next-intl/server"
+import { Clock } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
+import { AppHeader } from '@/components/layout/AppHeader';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { PageContainer } from '@/components/ui/PageContainer';
 
-
-export async function SectionPlaceholder({ title }: { title: string} ) {
-    const t = await getTranslations('Placeholder');
+export async function SectionPlaceholder({ title }: { title: string }) {
+  const t = await getTranslations('Placeholder');
   return (
-    <main className="px-3 py-4 flex flex-col ">
-        <h1 className="text-2xl font-semibold text-brand">{title}</h1>
-        <p className="text-lg text-ink-soft ">{t('soon')}</p>
-    </main>
-  )
+    <>
+      <AppHeader title={title} />
+      <PageContainer>
+        <EmptyState icon={<Clock className="size-6" strokeWidth={2} aria-hidden="true" />} message={t('soon')} />
+      </PageContainer>
+    </>
+  );
 }

@@ -7,7 +7,7 @@ import {
 
 describe("isPublicPath", () => {
   it("allow exactly the public pages", () => {
-    for (const p of ["/", "/login", "/privacy", "/auth/callback"]) {
+    for (const p of ["/", "/login", "/privacy", "/auth/callback", "/join"]) {
       expect(isPublicPath(p)).toBe(true);
     }
 

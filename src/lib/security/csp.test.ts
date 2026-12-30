@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildCsp } from './security/csp';
+import { buildCsp } from './csp';
 
 const nonce = Buffer.from('3f2a9c1e-77d0-4b1e-9a55-0c6d1f0e2b11').toString('base64');
 const directive = (csp: string, name: string) => csp.split('; ').find((d) => d.startsWith(name + ' ')) ?? '';

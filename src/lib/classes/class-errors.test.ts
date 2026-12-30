@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { classErrorCode, FORM_ERROR_CODES, parseFormErrorCode } from "./class-errors";
 
 describe('check class error codes', () => {
-    let unknownCodes = ['32000', '46000', '12000'];
+    const unknownCodes = ['32000', '46000', '12000'];
 
    it('allow only code for 54000', () => {
     expect(classErrorCode({ code: "54000" })).toBe('limit_reached')

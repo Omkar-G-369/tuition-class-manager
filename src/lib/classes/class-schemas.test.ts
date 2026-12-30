@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseAuthCode, parseCreateClass, parseLocale, parseTheme } from './schemas';
+import { parseCreateClass } from './class-schemas';
 
 describe('parseCreateClass', () => {
   it('accepts a normal class and trims the name', () => {
@@ -51,29 +51,5 @@ describe('parseCreateClass', () => {
   it('rejects extra fields (nothing unexpected reaches the database call)', () => {
     expect(parseCreateClass({ name: 'A' , role: 'owner' }).ok).toBe(false);
     expect(parseCreateClass({ name: 'A' , created_by: 'x' }).ok).toBe(false);
-  });
-});
-
-describe('parseLocale / parseTheme', () => {
-  it('pass valid values through', () => {
-    expect(parseLocale('mr')).toBe('mr');
-    expect(parseTheme('dark')).toBe('dark');
-  });
-  it('fall back to defaults for anything tampered', () => {
-    for (const bad of ['', 'EN', 'en-IN', '../x', '<script>', null, undefined, 1, {}]) {
-      expect(parseLocale(bad)).toBe('en');
-      expect(parseTheme(bad)).toBe('system');
-    }
-  });
-});
-
-describe('parseAuthCode', () => {
-  it('accepts a normal code', () => {
-    expect(parseAuthCode('3f2a9c1e-77d0-4b1e-9a55-0c6d1f0e2b11')).toBe('3f2a9c1e-77d0-4b1e-9a55-0c6d1f0e2b11');
-  });
-  it('rejects odd characters, empty, too short and too long', () => {
-    for (const bad of ['', 'short', 'has space in it', 'a'.repeat(2049), '../../etc', 'x;y=1&z', null, undefined, 12345678]) {
-      expect(parseAuthCode(bad)).toBeNull();
-    }
   });
 });

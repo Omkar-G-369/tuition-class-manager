@@ -1,6 +1,6 @@
 // Language and theme preferences live in two small cookies.
 // They are not secrets, but they are still validated on every read: a cookie is user input.
-import { DEFAULT_LOCALE, type Locales } from '../auth/schemas';
+import { DEFAULT_LOCALE, type Locales } from './preference-schemas';
 
 export const LOCALE_COOKIE = 'cp_locale';
 export const THEME_COOKIE = 'cp_theme';

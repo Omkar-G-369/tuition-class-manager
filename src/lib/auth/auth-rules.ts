@@ -5,7 +5,8 @@ const PUBLIC_PATHS: ReadonlySet<string> = new Set([
     '/',
     '/login',
     '/privacy',
-    '/auth/callback'
+    '/auth/callback',
+    '/join'
 ]);
 
 export function isPublicPath(pathname: string): boolean {

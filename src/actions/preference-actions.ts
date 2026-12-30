@@ -4,7 +4,7 @@
 // Never trust the browser: the value is checked against the fixed list before anything is saved.
 import { cookies } from 'next/headers';
 import { LOCALE_COOKIE, THEME_COOKIE, preferenceCookieOptions } from '@/lib/preferences/preferences';
-import { localeSchema, themeSchema } from '@/lib/auth/schemas';
+import { localeSchema, themeSchema } from '@/lib/preferences/preference-schemas';
 
 export async function setLocale(formData: FormData): Promise<void> {
   const parsed = localeSchema.safeParse(formData.get('locale'));

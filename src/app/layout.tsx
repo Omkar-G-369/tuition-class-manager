@@ -1,20 +1,11 @@
 import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Noto_Sans_Devanagari } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 import { THEME_COOKIE } from '@/lib/preferences/preferences';
-import { parseTheme } from '@/lib/auth/schemas';
+import { parseTheme } from '@/lib/preferences/preference-schemas';
 import './globals.css';
-
-// One font for English, Marathi and Hindi. Next.js downloads it while building and serves it from our own
-// server, so a visitor's phone never contacts Google.
-const font = Noto_Sans_Devanagari({
-  subsets: ['latin', 'devanagari'],
-  display: 'swap',
-  variable: '--font-noto',
-});
 
 export const metadata: Metadata = {
   title: { default: 'ClassPro', template: '%s | ClassPro' },
@@ -38,7 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   // Reading cookies here also makes every page "dynamic", which the per-request CSP nonce needs.
   return (
-    <html lang={locale} data-theme={theme} className={font.variable}>
+    <html lang={locale} data-theme={theme}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
