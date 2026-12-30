@@ -3,12 +3,14 @@
 import { useId, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Mail, Plus, UsersRound, UserRound } from 'lucide-react';
+import { Mail, Plus, UsersRound, ChevronRight } from 'lucide-react';
+import { Avatar } from '@/components/ui/Avatar';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { InviteStatus } from '@/lib/team/invite-status';
 import { Button } from '@/components/ui/Button';
+import { PageIntro } from '@/components/ui/PageIntro';
 
 export function TeamView({ teachers, requests, pagination, revokeInvite }: {
   teachers: { id: string; joined: string; name: string | null; phone: string | null; email: string | null; number: number }[];
@@ -22,22 +24,12 @@ export function TeamView({ teachers, requests, pagination, revokeInvite }: {
   const tabs = ['teachers', 'requests'] as const;
   return (
     <div className="flex flex-col gap-5">
-      <section className="hero-panel flex flex-col gap-5 p-5 sm:p-7">
-        <div className="relative z-10 flex items-center gap-4">
-          <span className="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink">
-            <UsersRound className="size-7" aria-hidden="true" />
-          </span>
-          <div className="relative z-10 min-w-0">
-            <h2 className="text-2xl font-bold tracking-tight text-ink">{t('moreLink')}</h2>
-            <p className="text-sm text-ink-soft">{t('teamSummary')}</p>
-          </div>
-        </div>
-        <div className="relative z-10 border-t border-brand/20 pt-4">
+      <PageIntro title={t('moreLink')} description={t('teamSummary')} icon={<UsersRound className="size-6" />}
+        action={
           <Button href="/app/team/invite">
             <Plus className="size-5" aria-hidden="true" />{t('inviteButton')}
           </Button>
-        </div>
-      </section>
+        } />
       <div role="tablist" aria-label={t('title')} className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-field p-1">
         {tabs.map(key => {
           const Icon = key === 'teachers' ? UsersRound : Mail;
@@ -66,11 +58,12 @@ export function TeamView({ teachers, requests, pagination, revokeInvite }: {
         </div>
         {tab === 'teachers' ? teachers.length === 0
           ? <EmptyState icon={<UsersRound className="size-6" aria-hidden="true" />} message={t('noTeachers')} />
-          : teachers.map(teacher => <Card key={teacher.id} className="flex items-center gap-4">
-            <span className="icon-tile"><UserRound className="size-6" aria-hidden="true" /></span>
+          : teachers.map(teacher => <Card key={teacher.id} className="flex items-start gap-3">
+            <Avatar name={teacher.name || t('teacherN', { n: teacher.number })} size="lg" />
             <div className="min-w-0 flex-1">
-              <Link href={`/app/team/${teacher.id}`} className="focus-ring font-semibold text-brand">
+              <Link href={`/app/team/${teacher.id}`} className="focus-ring inline-flex items-center gap-1 rounded-sm font-semibold text-ink hover:text-brand">
                 {teacher.name || t('teacherN', { n: teacher.number })}
+                <ChevronRight className="size-4 text-brand" aria-hidden="true" />
               </Link>
               {!teacher.name && <p className="text-sm text-ink-soft">{t('profileMissing')}</p>}
               <p className="text-sm text-ink-soft">{t('joinedOn', { date: teacher.joined })}</p>

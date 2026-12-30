@@ -6,6 +6,7 @@ import { parseBatchFormError } from "@/lib/classes/batch-schemas";
 import { getMyClass } from "@/lib/classes/classes"
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { PageContainer } from '@/components/ui/PageContainer';
 
 type Props = { searchParams: Promise<{ error?: string | string[] }> }
 
@@ -19,9 +20,9 @@ export default async function NewBatchPage({ searchParams }: Props) {
   return (
     <>
     <AppHeader title={t('add')} backHref="/app/batches" />
-    <main className="mx-auto w-full max-w-xl py-8 px-4 flex flex-col gap-5">
+    <PageContainer width="reading" className="page-enter">
         <BatchForm error={error} action={createBatch} submitLabel={t('save')} />
-    </main>
+    </PageContainer>
     </>
   )
 }

@@ -5,7 +5,17 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 import { THEME_COOKIE } from '@/lib/preferences/preferences';
 import { parseTheme } from '@/lib/preferences/preference-schemas';
+import localFont from 'next/font/local';
 import './globals.css';
+import { ToastProvider } from '@/components/ui/ToastProvider';
+
+const geist = localFont({
+  src: './fonts/geist-latin.woff2',
+  variable: '--font-geist',
+  display: 'swap',
+  weight: '100 900',
+  fallback: ['Arial'],
+});
 
 export const metadata: Metadata = {
   title: { default: 'ClassPro', template: '%s | ClassPro' },
@@ -29,9 +39,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   // Reading cookies here also makes every page "dynamic", which the per-request CSP nonce needs.
   return (
-    <html lang={locale} data-theme={theme}>
+    <html lang={locale} data-theme={theme} className={geist.variable}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider><ToastProvider>{children}</ToastProvider></NextIntlClientProvider>
       </body>
     </html>
   );

@@ -12,7 +12,7 @@ export default async function ClassLayout({ children }: { children: ReactNode })
   if (!myClass) redirect('/app/new-class');
   const t = await getTranslations('Tabs');
   const Items = [
-    { href: '/app', label: t('home'), icon: <House className="size-5" strokeWidth={2} aria-hidden="true" /> },
+    { href: '/app', label: t('shortHome'), accessibleLabel: t('home'), icon: <House className="size-5" strokeWidth={2} aria-hidden="true" /> },
     { href: '/app/attendance', label: t('shortAttendance'), accessibleLabel: t('attendance'), icon: <CalendarCheck className="size-5" strokeWidth={2} aria-hidden="true" /> },
     { href: '/app/fees', label: t('fees'), icon: <Wallet className="size-5" strokeWidth={2} aria-hidden="true" /> },
     { href: '/app/homework', label: t('shortHomework'), accessibleLabel: t('homework'), icon: <BookOpen className="size-5" strokeWidth={2} aria-hidden="true" /> },

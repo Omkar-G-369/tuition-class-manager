@@ -6,6 +6,9 @@ import {
   type InviteFormState,
 } from "@/lib/team/invite-form-state";
 import { whatsappShareUrl } from "@/lib/team/invite-schemas";
+import { Button } from '@/components/ui/Button';
+import { FieldError } from '@/components/ui/FieldError';
+import { Banner } from '@/components/ui/Banner';
 
 export type InviteFormLabels = {
   email: string;
@@ -58,9 +61,7 @@ export const InviteForm = ({
     return (
       <section className="surface-card flex flex-col gap-4 p-5 sm:p-6">
         <h2 className="text-xl font-semibold">{labels.linkTitle}</h2>
-        <p className="text-base font-semibold text-danger">
-          {labels.linkWarning}
-        </p>
+        <Banner tone="warning">{labels.linkWarning}</Banner>
         <input
           readOnly
           value={link}
@@ -71,7 +72,7 @@ export const InviteForm = ({
         <button
           type="button"
           onClick={() => copy(link)}
-          className="tap w-full rounded-xl bg-brand px-4 py-3 text-lg font-semibold text-brand-ink"
+          className="tap focus-ring self-start rounded-xl bg-brand px-4 py-2 font-medium text-brand-ink"
         >
           {copied ? labels.copied : labels.copy}
         </button>
@@ -79,7 +80,7 @@ export const InviteForm = ({
           href={whatsappShareUrl(labels.shareMessage, link)}
           target="_blank"
           rel="noopener noreferrer"
-          className="tap flex w-full items-center justify-center rounded-xl border border-line-strong bg-surface px-4 py-3 text-lg font-semibold text-ink"
+          className="tap focus-ring flex self-start items-center justify-center rounded-xl border border-line-strong bg-surface px-4 py-2 font-medium text-ink"
         >
           {labels.whatsapp}
         </a>
@@ -89,7 +90,7 @@ export const InviteForm = ({
             setDismissedLink(link);
             setCopied(false);
           }}
-          className="tap w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base font-medium text-ink"
+          className="tap focus-ring self-start rounded-xl border border-line-strong bg-surface px-4 py-2 font-medium text-ink"
         >
           {labels.another}
         </button>
@@ -99,7 +100,7 @@ export const InviteForm = ({
 
   return (
     <form action={formAction} className="surface-card flex flex-col gap-5 p-5 sm:p-6">
-      {message && <p id="form-error" role="alert" className="rounded-xl bg-danger-tint p-3 text-danger">{message}</p>}
+      {message && <FieldError id="form-error" message={message} occurrence={state} />}
 
       <div className="flex flex-col gap-3">
         <label htmlFor="email" className="font-semibold text-ink">{labels.email}</label>
@@ -118,13 +119,13 @@ export const InviteForm = ({
         />
       </div>
 
-      <button
+      <Button
         type="submit"
-        disabled={pending}
-        className="tap w-full rounded-xl bg-brand px-4 py-3 text-lg font-semibold text-brand-ink disabled:opacity-60"
+        loading={pending}
+        className="self-start"
       >
         { pending ? labels.saving : labels.submit }
-      </button>
+      </Button>
     </form>
   );
 };

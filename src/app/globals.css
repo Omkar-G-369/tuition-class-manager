@@ -4,13 +4,13 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f3f6f5;
-  --surface: #ffffff;
-  --ink: #172d32;
-  --ink-soft: #50656b;
-  --line: #d4dfdc;
-  --line-strong: #71847f;
-  --brand: #086b5d;
+  --bg: #f5f6f3;
+  --surface: #fffefa;
+  --ink: #182d30;
+  --ink-soft: #4c6265;
+  --line: #d8e0da;
+  --line-strong: #71847d;
+  --brand: #086858;
   --brand-ink: #ffffff;
   --danger: #ad3029;
   --focus: #1266b5;
@@ -19,6 +19,8 @@
   --success: #176347;
   --success-tint: #e1f2e8;
   --warning: #805100;
+  --info: #285c98;
+  --info-tint: #e5effb;
   --warning-tint: #fff0cf;
   --danger-tint: #fbe9e7;
   --brand-tint: #e0f1ec;
@@ -26,7 +28,7 @@
   --card-shadow: 0 2px 5px rgb(23 45 50 / 0.04), 0 8px 20px rgb(23 45 50 / 0.04);
   --card-hover-shadow: 0 4px 10px rgb(23 45 50 / 0.08), 0 12px 24px rgb(23 45 50 / 0.06);
   --nav-shadow: 0 -4px 16px rgb(23 45 50 / 0.06);
-  --field-bg: #f8faf9;
+  --field-bg: #f4f7f3;
 }
 
 [data-theme='dark'] {
@@ -46,6 +48,8 @@
   --success: #86d6ab;
   --success-tint: #203b30;
   --warning: #f5c46b;
+  --info: #9bc7ff;
+  --info-tint: #23374e;
   --warning-tint: #3b2d17;
   --danger-tint: #422723;
   --brand-tint: #1d3b36;
@@ -74,6 +78,8 @@
     --success: #86d6ab;
     --success-tint: #203b30;
     --warning: #f5c46b;
+    --info: #9bc7ff;
+    --info-tint: #23374e;
     --warning-tint: #3b2d17;
     --danger-tint: #422723;
     --brand-tint: #1d3b36;
@@ -106,7 +112,43 @@
   --color-field: var(--field-bg);
   --shadow-card: var(--card-shadow);
   --shadow-nav: var(--nav-shadow);
-  --font-sans: 'Noto Sans Devanagari', 'Nirmala UI', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
+  --color-brand-50: #edf8f3;
+  --color-brand-100: #d8f0e5;
+  --color-brand-200: #b2e2cf;
+  --color-brand-300: #7dceb4;
+  --color-brand-400: #45b393;
+  --color-brand-500: #20977a;
+  --color-brand-600: #08795f;
+  --color-brand-700: #086858;
+  --color-brand-800: #095246;
+  --color-brand-900: #093e36;
+  --font-sans: var(--font-geist), 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --animate-page-in: page-in 180ms ease-out both;
+  --animate-banner-in: banner-in 160ms ease-out both;
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes banner-in {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@utility page-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-page-in);
+  }
+}
+
+@utility banner-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-banner-in);
+  }
 }
 
 /* A comfortable minimum touch size (48px) for every button and link. */
@@ -123,13 +165,13 @@
 }
 
 @utility type-page {
-  font-size: clamp(1.625rem, 5vw, 2rem);
+  font-size: clamp(1.5rem, 5vw, 1.75rem);
   font-weight: 700;
   line-height: 1.3;
 }
 
 @utility type-section {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -140,14 +182,14 @@
 
 @utility surface-card {
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   background: var(--surface);
   box-shadow: var(--card-shadow);
 }
 
 @utility interactive-card {
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   background: var(--surface);
   box-shadow: var(--card-shadow);
   transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
@@ -235,6 +277,35 @@ body {
   outline-offset: 2px;
 }
 
+/* Notifications slide up from the edge above the navigation. */
+.toast-viewport {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  overflow: clip;
+  padding-block: 4px;
+}
+
+body:has([data-bottom-tabs]) .toast-viewport {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.app-toast {
+  animation: toast-enter 200ms ease-out both;
+}
+
+.app-toast-exit {
+  animation: toast-exit 180ms ease-in both;
+}
+
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes toast-exit {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(100%); }
+}
+
 /* Native dialogs provide focus trapping and the top layer. */
 .app-modal {
   position: fixed;
@@ -273,7 +344,7 @@ body {
 
 @keyframes modal-enter {
   from { opacity: 0; transform: translateY(10px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes modal-exit {

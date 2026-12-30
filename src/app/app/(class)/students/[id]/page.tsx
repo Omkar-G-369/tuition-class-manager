@@ -1,4 +1,5 @@
-import { ContactRound, Layers, Pencil, UserRound } from 'lucide-react';
+import { ContactRound, Layers, Pencil } from 'lucide-react';
+import { Avatar } from '@/components/ui/Avatar';
 import { StudentProfileTabs } from '@/components/StudentProfileTabs';
 import { RemoveStudentModal } from '@/components/RemoveStudentModal';
 import { Card } from '@/components/ui/Card';
@@ -66,13 +67,11 @@ export default async function StudentPage({ params, searchParams }: Props) {
   return (
     <>
       <AppHeader title={t('title')} backHref="/app/students" />
-      <PageContainer className="gap-6">
+      <PageContainer width="reading" className="page-enter gap-6">
         <section className="hero-panel flex flex-col gap-5 p-5 sm:p-7" aria-label={profile('profile')}>
           <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-4">
-              <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink">
-                <UserRound className="size-7" strokeWidth={2} aria-hidden="true" />
-              </span>
+              <Avatar name={s.display_name} size="lg" className="size-16 text-xl" />
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="text-sm font-semibold text-brand">{profile('profile')}</p>
                 <h2 className="break-words text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">{s.display_name}</h2>

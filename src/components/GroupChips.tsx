@@ -19,7 +19,7 @@ async function Chips({ groups, filter, path, date }: {
   return <nav aria-label={t('title')} className="flex flex-wrap gap-2">
     {items.map(item => <Link key={groupValue(item.filter)} href={groupHref(path, item.filter, 1, date)}
       aria-current={groupValue(item.filter) === groupValue(filter) ? 'true' : undefined}
-      className={`focus-ring rounded-full border px-3 py-2 text-sm font-semibold ${groupValue(item.filter) === groupValue(filter)
-        ? 'border-brand bg-brand text-brand-ink' : 'border-line-strong bg-surface text-ink-soft'}`}>{item.label}</Link>)}
+      className={`focus-ring inline-flex min-h-10 items-center rounded-full border px-3 py-1.5 text-sm ${groupValue(item.filter) === groupValue(filter)
+        ? 'border-brand bg-brand-tint font-semibold text-brand' : 'border-line bg-surface font-medium text-ink-soft hover:border-line-strong'}`}>{item.label}</Link>)}
   </nav>;
 }

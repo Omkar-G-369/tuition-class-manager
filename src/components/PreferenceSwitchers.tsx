@@ -1,4 +1,4 @@
-import { Check, Languages, SunMoon, Monitor, Moon, Sun, Globe } from 'lucide-react';
+import { Check, Languages, SunMoon, Monitor, Moon, Sun } from 'lucide-react';
 import { cookies } from 'next/headers';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { setLocale, setTheme } from '@/actions/preference-actions';
@@ -10,10 +10,9 @@ const optionClass = [
   'tap group relative flex min-w-0 flex-col items-center justify-center gap-1.5',
   'break-words rounded-xl border border-line-strong bg-field px-2 py-3',
   'text-sm font-medium text-ink',
-  'transition-all duration-150 motion-reduce:transition-none',
+  'transition-colors duration-150 motion-reduce:transition-none',
   'hover:border-brand/40 hover:bg-brand-tint/40',
-  'active:scale-[0.97]',
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
+  'motion-safe:active:scale-[0.97] focus-ring',
   'aria-pressed:border-brand aria-pressed:bg-brand-tint aria-pressed:font-semibold aria-pressed:text-brand',
   'aria-pressed:shadow-[inset_0_0_0_1px_var(--color-brand)]',
 ].join(' ');
@@ -22,11 +21,6 @@ const themeIcons = {
   light: Sun,
   dark: Moon,
   system: Monitor,
-} as const;
-
-const localeIcons = {
-  en: Globe,
-  hi: Globe,
 } as const;
 
 export async function PreferenceSwitchers() {
@@ -66,7 +60,7 @@ export async function PreferenceSwitchers() {
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-muted text-ink-soft transition-colors group-aria-pressed:bg-brand/15 group-aria-pressed:text-brand">
                     <span className="text-sm font-bold uppercase">{l}</span>
                   </span>
-                  <span className="truncate text-xs">{LOCALE_NAMES[l]}</span>
+                  <span className="break-words text-center text-xs">{LOCALE_NAMES[l]}</span>
                   {active && (
                     <span
                       aria-hidden="true"
@@ -107,7 +101,7 @@ export async function PreferenceSwitchers() {
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-muted text-ink-soft transition-colors group-aria-pressed:bg-brand/15 group-aria-pressed:text-brand">
                     <Icon className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
                   </span>
-                  <span className="truncate text-xs">{themeLabels[value]}</span>
+                  <span className="break-words text-center text-xs">{themeLabels[value]}</span>
                   {active && (
                     <span
                       aria-hidden="true"

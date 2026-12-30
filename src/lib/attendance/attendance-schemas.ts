@@ -20,9 +20,10 @@ export function parseAttendanceEntries(value: unknown) {
 }
 export function readAttendanceEntries(data: FormData) {
   const ids = data.getAll('studentId');
-  if (ids.length > 200 || ids.some(id => !parseUuid(id))) return null;
+  if (ids.length > 200 || new Set(ids).size !== ids.length || ids.some(id => !parseUuid(id))) return null;
+  if (ids.some(id => data.getAll(`status_${id}`).length !== 1)) return null;
   return parseAttendanceEntries(ids.flatMap(id => {
-    const status = data.get(`status:${id}`);
+    const status = data.get(`status_${id}`);
     return status === '' || status === null ? [] : [{ enrollment_id: id, status }];
   }));
 }

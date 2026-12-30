@@ -266,50 +266,50 @@ select is((public.create_class_student('bbbbbbbb-1111-0000-0000-000000000001', '
 -- A: attendance
 -- ---------------------------------------------------------------------------------------------
 select tests.login('aaaaaaaa-0000-0000-0000-000000000002');   -- teacherA1
-select is((public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select is((public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"absent"},{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000002","status":"present"}]'::jsonb)) ->> 'changed',
      '2', 'A: a teacher marks attendance for their own batch');
 select is((select count(*)::int from public.attendance), 2, 'A2: teacherA1 reads their batch attendance');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000002', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000002'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000003","status":"present"}]'::jsonb)$$,
      '42501', null, 'A3: a teacher cannot mark a batch they are not assigned to');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000003","status":"present"}]'::jsonb)$$,
      '22023', null, 'A4: a student from another batch is rejected');
 select throws_ok($$insert into public.attendance (class_id, batch_id, enrollment_id, on_date, status, marked_by)
      values ('aaaaaaaa-1111-0000-0000-000000000001','aaaaaaaa-2222-0000-0000-000000000001','aaaaaaaa-3333-0000-0000-000000000001', current_date, 'present', 'aaaaaaaa-0000-0000-0000-000000000002')$$,
      '42501', null, 'A5: direct insert is denied');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date + 1,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date + 1,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"present"}]'::jsonb)$$,
      '22023', null, 'A8: a future date is rejected');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date - 30,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date - 30,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"present"}]'::jsonb)$$,
      '42501', null, 'A7: a teacher cannot edit a date older than the window');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"maybe"}]'::jsonb)$$,
      '22023', null, 'A: an unknown status is rejected');
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');   -- ownerA
-select is((public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date - 30,
+select is((public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date - 30,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"present"}]'::jsonb)) ->> 'changed',
      '1', 'A7: the owner may edit older dates');
-select is((public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select is((public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"present"}]'::jsonb)) ->> 'changed',
      '1', 'A9: changing absent to present counts as one change');
 select is((select count(*)::int from public.audit_log where action = 'attendance.set'
            and changes ->> 'from' = 'absent' and changes ->> 'to' = 'present'), 1, 'A9: the change is audited with old and new status');
 select tests.login('bbbbbbbb-0000-0000-0000-000000000001');   -- ownerB
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"aaaaaaaa-3333-0000-0000-000000000001","status":"absent"}]'::jsonb)$$,
      '42501', null, 'A11: ownerB cannot mark class A batches');
 select is((select count(*)::int from public.attendance), 0, 'A1: ownerB reads no class A attendance');
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      '[{"enrollment_id":"bbbbbbbb-3333-0000-0000-000000000001","status":"absent"}]'::jsonb)$$,
      '22023', null, 'A12: an enrollment from another class is rejected');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
      (select jsonb_agg(jsonb_build_object('enrollment_id', 'aaaaaaaa-3333-0000-0000-000000000001', 'status', 'present')) from generate_series(1, 201)))$$,
      '22023', null, 'A13: more than 200 entries are rejected');
-select throws_ok($$select public.mark_attendance(null, (now() at time zone 'Asia/Kolkata')::date, '[]'::jsonb)$$, '42501', null, 'A: a missing batch is refused');
+select throws_ok($$select public.mark_session_attendance(null, (now() at time zone 'Asia/Kolkata')::date, '[]'::jsonb)$$, '42501', null, 'A: a missing batch is refused');
 
 -- ---------------------------------------------------------------------------------------------
 -- F: fees

@@ -11,7 +11,9 @@ import { GroupChips } from '@/components/GroupChips';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ChevronRight, Layers, Plus, UserRound, UsersRound } from 'lucide-react';
+import { ChevronRight, Layers, Plus, UsersRound } from 'lucide-react';
+import { Avatar } from '@/components/ui/Avatar';
+import { PageIntro } from '@/components/ui/PageIntro';
 
 type Props = { searchParams: Promise<{ page?: string | string[]; group?: string | string[] }> };
 
@@ -56,29 +58,20 @@ export default async function StudentPage({ searchParams }: Props) {
   return (
     <>
       <AppHeader title={t('title')} backHref="/app" />
-      <PageContainer>
-        <section className="hero-panel flex flex-wrap items-center justify-between gap-4 p-5 sm:p-7">
-          <div className="relative z-10 flex min-w-0 items-center gap-3">
-            <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink">
-              <UsersRound className="size-7" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-ink">{t('title')}</h1>
-              <p className="text-sm font-medium text-ink-soft">{current.count ?? 0} · {t('title')}</p>
-            </div>
-          </div>
-          {isOwner && <div className="relative z-10"><Button href="/app/students/new"><Plus className="size-5" aria-hidden="true" />{t('add')}</Button></div>}
-        </section>
+      <PageContainer width="wide" className="page-enter">
+        <PageIntro title={t('title')} description={`${current.count ?? 0} · ${t('title')}`}
+          icon={<UsersRound className="size-6" />}
+          action={isOwner && <Button href="/app/students/new"><Plus className="size-5" aria-hidden="true" />{t('add')}</Button>} />
 
         <GroupChips groups={(groups.data ?? []).filter(g => !g.archived_at)} filter={filter} path="/app/students" />
         {rows.length === 0 ? (
           <EmptyState icon={<UsersRound className="size-6" aria-hidden="true" />} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} />
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {rows.map(s => (
               <li key={s.id}>
                 <Link href={`/app/students/${s.id}`} className="surface-card focus-ring flex min-h-20 items-center gap-3 p-4 transition-colors hover:border-brand/50 motion-reduce:transition-none">
-                  <span className="icon-tile size-12 shrink-0 rounded-2xl"><UserRound className="size-6" aria-hidden="true" /></span>
+                  <Avatar name={s.display_name} size="lg" />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="break-words text-lg font-semibold text-ink">{s.display_name}</span>
                     <span className="flex items-center gap-1.5 text-sm text-ink-soft">

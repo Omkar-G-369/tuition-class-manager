@@ -1,11 +1,15 @@
 import { notFound, redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { UserRound, Mail, Phone, CalendarCheck } from 'lucide-react';
+import { Mail, Phone, CalendarCheck } from 'lucide-react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { FormPanel } from '@/components/ui/FormPanel';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { Avatar } from '@/components/ui/Avatar';
+import { Checkbox } from '@/components/ui/Checkbox';
+import { FieldError } from '@/components/ui/FieldError';
+import { Banner } from '@/components/ui/Banner';
 import { TeacherProfileTabs } from '@/components/TeacherProfileTabs';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
@@ -57,11 +61,11 @@ export async function TeacherAssignments({ target, searchParams }: {
   </Card>;
   const assignmentForm = <FormPanel action={setTeacherBatches} title={t('assignBatches')}>
     <input type="hidden" name="target" value={me ? 'me' : id} />
-    {error && <p role="alert" className="text-danger">{t(error === 'not_allowed' ? 'revokeErrors.not_allowed' : 'revokeErrors.unknown')}</p>}
-    {parseSaved(searchParams.saved) && <p role="status" className="text-success">{t('savingComplete')}</p>}
+    {error && <FieldError id="assignment-error" message={t(error === 'not_allowed' ? 'revokeErrors.not_allowed' : 'revokeErrors.unknown')} />}
+    {parseSaved(searchParams.saved) && <Banner tone="success">{t('savingComplete')}</Banner>}
     {(batches.data ?? []).filter(b => !b.archived_at || selected.has(b.id)).map(b => (
       <label key={b.id} className="flex items-center gap-3 rounded-xl border border-line bg-field p-3 text-ink">
-        <input type="checkbox" name="batchId" value={b.id} defaultChecked={selected.has(b.id)} className="size-5 accent-brand" />
+        <Checkbox name="batchId" value={b.id} defaultChecked={selected.has(b.id)} />
         <span className="break-words">{b.name}</span>
       </label>
     ))}
@@ -69,11 +73,9 @@ export async function TeacherAssignments({ target, searchParams }: {
   </FormPanel>;
   return <>
     <AppHeader title={t('teacherProfile')} backHref="/app/team" />
-    <PageContainer>
+    <PageContainer width="reading" className="page-enter">
       <section className="hero-panel flex items-center gap-4 p-5 sm:p-7">
-        <span className="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink">
-          <UserRound className="size-7" aria-hidden="true" />
-        </span>
+        <Avatar name={name} size="lg" className="relative z-10 size-16 text-xl" />
         <div className="relative z-10 min-w-0">
           <p className="text-sm font-semibold text-brand">{t('teacherProfile')}</p>
           <h2 className="break-words text-2xl font-bold tracking-tight text-ink">{name}</h2>

@@ -1,4 +1,28 @@
 {
+  "Sessions": {
+    "title": "Sessions",
+    "add": "Add session",
+    "edit": "Save session",
+    "archive": "Archive",
+    "name": "Session name",
+    "weekdays": "Weekdays",
+    "from": "From",
+    "to": "To",
+    "optionalTimes": "Times are optional. Set both times or leave both blank.",
+    "today": "Today's sessions",
+    "otherSessions": "Other sessions",
+    "empty": "No active sessions.",
+    "saved": "Session saved.",
+    "errors": {
+      "name_taken": "This session name is already used.",
+      "invalid": "Check the name, weekdays and times. End must be after start.",
+      "overlap": "These times overlap another session on a shared weekday.",
+      "too_many": "A batch can have up to 4 active sessions.",
+      "last_session": "Keep at least one active session.",
+      "not_allowed": "Only the owner can manage sessions.",
+      "unknown": "Could not save the session. Try again."
+    }
+  },
   "Groups": {
     "invalidSelection": "Choose an active group from this class.",
     "title": "Groups",
@@ -21,6 +45,9 @@
     }
   },
   "AttendanceSheet": {
+    "empty": "No students to show for this selection.",
+    "saved": "Attendance saved.",
+    "startsPresent": "Unmarked students start as Present. Review before saving.",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
     "presentAll": "Present all shown",
@@ -170,6 +197,8 @@
     },
 
   "Common": {
+    "dismissNotification": "Dismiss notification",
+    "loading": "Loading…",
     "saving": "Saving…",
     "account": "Account",
     "back": "Back",
@@ -204,6 +233,7 @@
     "signOutAll": "Sign out on all devices"
   },
   "Tabs": {
+    "shortHome": "Home",
     "myProfile": "My profile",
     "shortAttendance": "Roll call",
     "shortHomework": "Tasks",
@@ -247,6 +277,7 @@
     "soon": "This section is coming soon."
   },
   "Batches": {
+    "timingNote": "Timing note",
     "details": "Batch details",
     "activeBadge": "Active",
     "countLabel": "{active} active · {archived} archived",

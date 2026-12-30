@@ -51,12 +51,12 @@ export async function AttendanceCalendar({
   const number = new Intl.NumberFormat(locale);
   return (
     <section
-      className="surface-card flex flex-col gap-3 p-4 sm:p-5"
+      className="surface-card flex flex-col gap-2 p-3 sm:gap-3 sm:p-5"
       aria-label={t("date")}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="icon-tile">
+          <span className="icon-tile size-9 rounded-xl">
             <CalendarDays className="size-5" aria-hidden="true" />
           </span>
           <h2 className="break-words font-bold text-ink">{monthLabel}</h2>
@@ -65,8 +65,9 @@ export async function AttendanceCalendar({
           {first > "1900-01-01" && (
             <Link
               href={hrefMonth(-1)}
+              prefetch={false}
               aria-label={t("previousMonth")}
-              className="focus-ring flex size-10 items-center justify-center rounded-xl border border-line bg-field text-ink"
+              className="focus-ring flex size-11 items-center justify-center rounded-full border border-line bg-field text-ink hover:bg-brand-tint"
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
             </Link>
@@ -74,15 +75,16 @@ export async function AttendanceCalendar({
           {monthAt(1) <= today.slice(0, 7) && (
             <Link
               href={hrefMonth(1)}
+              prefetch={false}
               aria-label={t("nextMonth")}
-              className="focus-ring flex size-10 items-center justify-center rounded-xl border border-line bg-field text-ink"
+              className="focus-ring flex size-11 items-center justify-center rounded-full border border-line bg-field text-ink hover:bg-brand-tint"
             >
               <ChevronRight className="size-5" aria-hidden="true" />
             </Link>
           )}
         </div>
       </div>
-      <div className="grid grid-cols-7  text-center">
+      <div className="grid grid-cols-7 gap-y-1 text-center">
         {Array.from({ length: 7 }, (_, i) => (
           <span key={i} className="py-1 text-xs font-semibold text-ink-soft">
             {weekday.format(new Date(Date.UTC(2024, 0, 1 + i)))}
@@ -96,17 +98,17 @@ export async function AttendanceCalendar({
             .toISOString()
             .slice(0, 10);
           const selected = day === date;
-          const style = `flex min-h-8 items-center justify-center rounded-xl text-sm font-semibold ${
+          const style = `focus-ring mx-auto flex min-h-7 w-full max-w-7 items-center justify-center rounded-full text-sm font-semibold ${
             selected
               ? "bg-brand text-brand-ink"
               : day === today
                 ? "border border-brand text-brand"
-                : "text-ink"
+                : "text-ink hover:bg-brand-tint"
           }`;
           return day > today ? (
             <span
               key={day}
-              className="flex min-h-8 items-center justify-center text-sm text-ink-soft opacity-40"
+              className="flex min-h-5 items-center justify-center text-sm text-ink-soft opacity-40"
             >
               {number.format(i + 1)}
             </span>
@@ -114,12 +116,13 @@ export async function AttendanceCalendar({
             <Link
               key={day}
               href={groupHref(path, filter, 1, day)}
+              prefetch={false}
               aria-current={selected ? "date" : undefined}
               aria-label={new Intl.DateTimeFormat(locale, {
                 dateStyle: "full",
                 timeZone: "UTC",
               }).format(new Date(day + "T00:00:00Z"))}
-              className={`focus-ring ${style}`}
+              className={style}
             >
               {number.format(i + 1)}
             </Link>

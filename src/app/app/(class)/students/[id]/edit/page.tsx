@@ -47,8 +47,8 @@ export default async function EditStudentPage({ params }: { params: Promise<{ id
   return (
     <>
       <AppHeader title={profile('edit')} backHref={`/app/students/${id}`} />
-      <PageContainer>
-        <StudentForm key={id} action={updateStudent.bind(null, id)} labels={labels} batches={availableBatches} groups={groups ?? []}
+      <PageContainer width="reading" className="page-enter">
+        <StudentForm key={id} title={profile('edit')} action={updateStudent.bind(null, id)} labels={labels} batches={availableBatches} groups={groups ?? []}
           initialValues={{
             name: student.display_name, parentName: student.parent_name ?? '',
             parentPhone: student.parent_phone ?? '', batchId: student.batch_id ?? '', groupId: student.group_id ?? '',

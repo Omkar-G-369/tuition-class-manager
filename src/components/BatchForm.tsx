@@ -32,10 +32,10 @@ export async function BatchForm({ action, submitLabel, id, values, error }: {
           <TextField key={name} id={name} name={name} type="text" required={required} maxLength={max}
             autoComplete="off" defaultValue={value ?? ''} placeholder={t(`placeholders.${name}`)}
             aria-describedby={message ? 'form-error' : undefined} aria-invalid={message ? true : undefined}
-            label={<>{t(`fields.${name}`)} {!required && <span className="text-sm font-normal text-ink-soft">({t('optional')})</span>}</>} />
+            label={<>{name === 'timing' ? t('timingNote') : t(`fields.${name}`)} {!required && <span className="text-sm font-normal text-ink-soft">({t('optional')})</span>}</>} />
         ))}
       </div>
-      <div className="border-t border-line pt-4"><SubmitButton label={submitLabel} pendingLabel={common('saving')} /></div>
+      <div className="border-t border-line pt-4"><div className="w-fit max-w-full"><SubmitButton label={submitLabel} pendingLabel={common('saving')} /></div></div>
     </FormPanel>
   );
 }

@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth/auth';
 import { INVITE_COOKIE } from '@/lib/team/invite-cookie';
 import { parseAcceptError } from '@/lib/team/invite-rpc';
 import { parseInviteToken } from '@/lib/team/invite-schemas';
+import { FieldError } from '@/components/ui/FieldError';
 
 type Props = { searchParams: Promise<{ error?: string | string[] }> };
 
@@ -21,9 +22,7 @@ export default async function AcceptInvitePage({ searchParams }: Props) {
       <h1 className="text-3xl font-bold text-brand">{t('title')}</h1>
 
       {error && (
-        <p role="alert" className="text-base font-semibold text-danger">
-          {t(`errors.${error}`)}
-        </p>
+        <FieldError id="join-error" message={t(`errors.${error}`)} />
       )}
 
       {hasInvite ? (

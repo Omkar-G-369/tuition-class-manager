@@ -15,6 +15,7 @@ import { clampPage, pageHref, pageRange, parsePage, totalPages } from '@/lib/sha
 import { redirect } from 'next/navigation';
 import { Pagination } from '@/components/Pagination';
 import Link from 'next/link';
+import { PageIntro } from '@/components/ui/PageIntro';
 
 type Props = { searchParams: Promise<{ error?: string | string[], page?: string | string[] }> };
 
@@ -59,7 +60,7 @@ export default async function BatchesPage({ searchParams }: Props) {
         badge={<StatusBadge tone={b.archived_at ? 'neutral' : 'success'} label={b.archived_at ? t('archivedBadge') : t('activeBadge')} />}
         actions={isOwner && (
           <>
-            <Button href={`/app/batches/${b.id}/edit`} variant="secondary">
+            <Button href={`/app/batches/${b.id}/edit`} variant="secondary" size="sm">
               <Pencil className="size-5" strokeWidth={2} aria-hidden="true" />{t('edit')}
             </Button>
             <form action={setBatchArchived}>
@@ -83,17 +84,18 @@ export default async function BatchesPage({ searchParams }: Props) {
   return (
     <>
       <AppHeader title={t('title')} backHref="/app" />
-      <PageContainer>
-        {batches.length > 0 && <p className="text-sm text-ink-soft">{t('countLabel', { active: active.length, archived: archived.length })}</p>}
+      <PageContainer width="wide" className="page-enter">
+        <PageIntro title={t('title')} icon={<Layers className="size-6" />}
+          description={batches.length > 0 ? t('countLabel', { active: active.length, archived: archived.length }) : undefined}
+          action={isOwner && <Button href="/app/batches/new"><Plus className="size-5" strokeWidth={2} aria-hidden="true" />{t('add')}</Button>} />
         {error && <FieldError id="batch-error" message={t(`errors.${error.kind === 'general' ? error.code : 'unknown'}`)} />}
-        {isOwner && <Button href="/app/batches/new"><Plus className="size-5" strokeWidth={2} aria-hidden="true" />{t('add')}</Button>}
         {active.length === 0 ? (
           <EmptyState icon={<Layers className="size-6" strokeWidth={2} aria-hidden="true" />} title={t('title')} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} />
-        ) : <div className="flex flex-col gap-3">{active.map(row)}</div>}
+        ) : <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{active.map(row)}</div>}
         {archived.length > 0 && (
           <section className="flex flex-col gap-3">
             <h2 className="type-section text-ink">{t('archivedTitle')}</h2>
-            <div className="flex flex-col gap-3">{archived.map(row)}</div>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{archived.map(row)}</div>
           </section>
         )}
 

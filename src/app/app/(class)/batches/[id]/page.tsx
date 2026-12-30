@@ -9,6 +9,7 @@ import { getMyClass } from '@/lib/classes/classes';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { Avatar } from '@/components/ui/Avatar';
 import { BookOpen, CalendarClock, ChevronRight, GraduationCap, Layers, Pencil, UserRound } from 'lucide-react';
 
 export default async function BatchPage({ params }: { params: Promise<{ id: string }> }) {
@@ -30,6 +31,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   if (studentError) throw new Error('Could not load batch students');
   const t = await getTranslations('Batches');
   const s = await getTranslations('Students');
+  const sessions = await getTranslations('Sessions');
   const details = [
     { label: t('fields.subject'), value: batch.subject, Icon: BookOpen },
     { label: t('fields.standard'), value: batch.standard, Icon: GraduationCap },
@@ -38,7 +40,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <AppHeader title={t('details')} backHref="/app/batches" />
-      <PageContainer>
+      <PageContainer width="reading" className="page-enter">
         <section className="hero-panel flex flex-col gap-5 p-5 sm:p-7">
           <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-3">
@@ -62,6 +64,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             ))}
           </dl>
         </section>
+        {myClass.role === 'owner' && <Button href={`/app/batches/${id}/sessions`} variant="secondary">{sessions('title')}</Button>}
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <h2 className="type-section text-ink">{s('title')}</h2>
@@ -71,8 +74,8 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             <ul className="flex flex-col gap-2">
               {students.map(student => (
                 <li key={student.id}>
-                  <Link href={`/app/students/${student.id}`} className="surface-card focus-ring flex min-h-16 items-center gap-3 p-3 sm:p-4">
-                    <span className="icon-tile shrink-0"><UserRound className="size-5" aria-hidden="true" /></span>
+                  <Link href={`/app/students/${student.id}`} className="interactive-card focus-ring flex min-h-16 items-center gap-3 p-3 sm:p-4">
+                    <Avatar name={student.display_name} />
                     <span className="min-w-0 flex-1 break-words font-semibold text-ink">{student.display_name}</span>
                     <ChevronRight className="size-5 shrink-0 text-ink-soft" aria-hidden="true" />
                   </Link>

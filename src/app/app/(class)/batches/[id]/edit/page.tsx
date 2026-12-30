@@ -7,6 +7,7 @@ import { parseUuid } from '@/lib/shared/ids'
 import { getMyClass } from '@/lib/classes/classes'
 import { getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
+import { PageContainer } from '@/components/ui/PageContainer';
 
 type Props = {
     params: Promise<{ id: string }>
@@ -46,9 +47,9 @@ export default async function EditBatchPage({ params, searchParams }: Props) {
   return (
     <>
        <AppHeader title={t('add')} backHref="/app/batches" />
-       <main className="mx-auto w-full max-w-xl py-8 px-4 flex flex-col gap-5">
+       <PageContainer width="reading" className="page-enter">
            <BatchForm error={error} action={updateBatches} submitLabel={t('edit')} values={values} id={id}  />
-       </main>
+       </PageContainer>
     </>
   )
 }

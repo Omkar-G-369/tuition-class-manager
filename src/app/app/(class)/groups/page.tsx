@@ -10,6 +10,8 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageIntro } from '@/components/ui/PageIntro';
+import { FieldError } from '@/components/ui/FieldError';
 
 export default async function GroupsPage({ searchParams }: { searchParams: Promise<{ error?: string | string[] }> }) {
   const { supabase } = await requireUser();
@@ -28,17 +30,13 @@ export default async function GroupsPage({ searchParams }: { searchParams: Promi
   }));
   return <>
     <AppHeader title={t('title')} backHref="/app/more" />
-    <PageContainer>
-      <section className="hero-panel flex flex-col gap-2 p-5 sm:p-7">
-        <span className="relative z-10 icon-tile"><Layers className="size-6" aria-hidden="true" /></span>
-        <h2 className="relative z-10 text-2xl font-bold text-ink">{t('title')}</h2>
-        <p className="relative z-10 text-sm text-ink-soft">{t('intro')}</p>
-      </section>
-      {error && <p role="alert" className="rounded-xl bg-danger-tint p-3 text-danger">{t(`errors.${error}`)}</p>}
+    <PageContainer width="reading" className="page-enter">
+      <PageIntro title={t('title')} description={t('intro')} icon={<Layers className="size-6" />} />
+      {error && <FieldError id="group-error" message={t(`errors.${error}`)} />}
       <form action={createGroup} className="surface-card flex flex-col gap-3 p-4">
         <label htmlFor="new-group" className="font-semibold text-ink">{t('newName')}</label>
         <input id="new-group" name="name" required maxLength={40} className="field-control focus-ring" />
-        <Button type="submit"><Plus className="size-5" aria-hidden="true" />{t('create')}</Button>
+        <div><Button type="submit"><Plus className="size-5" aria-hidden="true" />{t('create')}</Button></div>
       </form>
       {rows.length === 0 ? <EmptyState icon={<Layers className="size-6" aria-hidden="true" />} message={t('empty')} /> :
         rows.map(group => <Card key={group.id} className="flex flex-col gap-4">
@@ -50,7 +48,7 @@ export default async function GroupsPage({ searchParams }: { searchParams: Promi
             <input type="hidden" name="id" value={group.id} />
             <label htmlFor={group.id} className="text-sm font-semibold text-ink">{t('newName')}</label>
             <input id={group.id} name="name" defaultValue={group.name} required maxLength={40} className="field-control focus-ring" />
-            <Button type="submit" variant="secondary">{t('rename')}</Button>
+            <div><Button type="submit" variant="secondary" size="sm">{t('rename')}</Button></div>
           </form>
           <form action={archiveGroup} className="border-t border-line pt-2">
             <input type="hidden" name="id" value={group.id} />

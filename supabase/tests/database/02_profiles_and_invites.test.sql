@@ -188,18 +188,18 @@ select public.create_class_student('aaaaaaaa-1111-0000-0000-000000000001', 'Stu 
 select set_config('tests.e1', (select id::text from public.enrollments where display_name = 'Stu One'), true);
 select set_config('tests.e2', (select id::text from public.enrollments where display_name = 'Stu Two'), true);
 
-select lives_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000002', (now() at time zone 'Asia/Kolkata')::date,
+select lives_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000002'), (now() at time zone 'Asia/Kolkata')::date,
   jsonb_build_array(jsonb_build_object('enrollment_id', current_setting('tests.e2'), 'status', 'present')))$$, 'W4: the owner marks the batch they teach');
-select lives_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select lives_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
   jsonb_build_array(jsonb_build_object('enrollment_id', current_setting('tests.e1'), 'status', 'absent')))$$, 'W4a: the owner also marks a batch they are NOT assigned to');
 
 -- hand the class over: the old owner becomes a teacher and keeps ONLY what is assigned
 select public.transfer_ownership('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001');
 select is((select role from public.members where class_id = 'aaaaaaaa-1111-0000-0000-000000000001'
            and user_id = 'aaaaaaaa-0000-0000-0000-00000000000a'), 'teacher', 'W5: after the hand-over the old owner is a teacher');
-select lives_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000002', (now() at time zone 'Asia/Kolkata')::date,
+select lives_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000002'), (now() at time zone 'Asia/Kolkata')::date,
   jsonb_build_array(jsonb_build_object('enrollment_id', current_setting('tests.e2'), 'status', 'late')))$$, 'W5a: ...still marks the batch assigned to them');
-select throws_ok($$select public.mark_attendance('aaaaaaaa-2222-0000-0000-000000000001', (now() at time zone 'Asia/Kolkata')::date,
+select throws_ok($$select public.mark_session_attendance((select id from public.batch_sessions where batch_id = 'aaaaaaaa-2222-0000-0000-000000000001'), (now() at time zone 'Asia/Kolkata')::date,
   jsonb_build_array(jsonb_build_object('enrollment_id', current_setting('tests.e1'), 'status', 'present')))$$,
   '42501', null, 'W5b: ...but no longer the batch that was never assigned to them');
 select is((select count(*)::int from public.profiles where user_id <> 'aaaaaaaa-0000-0000-0000-00000000000a'), 0,

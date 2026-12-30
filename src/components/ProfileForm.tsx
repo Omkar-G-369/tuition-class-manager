@@ -2,6 +2,9 @@
 
 import { useActionState } from 'react';
 import { EMPTY_PROFILE_FORM, type ProfileFormState } from '@/lib/profile/profile-form-state';
+import { Button } from '@/components/ui/Button';
+import { FieldError } from '@/components/ui/FieldError';
+import { TextField } from '@/components/ui/TextField';
 
 export function ProfileForm({ action, initial, email, labels }: {
   action: (previous: ProfileFormState, formData: FormData) => Promise<ProfileFormState>;
@@ -11,22 +14,11 @@ export function ProfileForm({ action, initial, email, labels }: {
   const [state, submit, pending] = useActionState(action, { ...EMPTY_PROFILE_FORM, values: initial });
   return (
     <form action={submit} className="surface-card flex flex-col gap-5 p-5 sm:p-6">
-      {state.error && <p role="alert" className="rounded-xl bg-danger-tint p-3 text-danger">{labels.errors[state.error]}</p>}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="profile-name" className="font-semibold text-ink">{labels.name}</label>
-        <input id="profile-name" name="name" required maxLength={80} defaultValue={state.values.name} className="field-control focus-ring" />
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="profile-phone" className="font-semibold text-ink">{labels.phone}</label>
-        <input id="profile-phone" name="phone" type="tel" maxLength={20} defaultValue={state.values.phone} className="field-control focus-ring" aria-describedby="phone-help" />
-        <p id="phone-help" className="text-sm text-ink-soft">{labels.phoneHelp}</p>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="profile-email" className="font-semibold text-ink">{labels.email}</label>
-        <input id="profile-email" type="email" readOnly value={email} className="field-control" aria-describedby="email-help" />
-        <p id="email-help" className="text-sm text-ink-soft">{labels.emailHelp}</p>
-      </div>
-      <button type="submit" disabled={pending} className="tap focus-ring rounded-xl bg-brand px-4 py-3 font-semibold text-brand-ink disabled:opacity-60">{pending ? labels.saving : labels.save}</button>
+      {state.error && <FieldError id="profile-error" message={labels.errors[state.error] ?? labels.errors.unknown} occurrence={state} />}
+      <TextField id="profile-name" label={labels.name} name="name" required maxLength={80} autoComplete="name" defaultValue={state.values.name} />
+      <TextField id="profile-phone" label={labels.phone} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} defaultValue={state.values.phone} hint={labels.phoneHelp} />
+      <TextField id="profile-email" label={labels.email} type="email" readOnly value={email} hint={labels.emailHelp} />
+      <div className="border-t border-line pt-4"><Button type="submit" loading={pending}>{pending ? labels.saving : labels.save}</Button></div>
     </form>
   );
 }

@@ -8,6 +8,7 @@ import { Pagination } from '@/components/Pagination';
 import { parseTeamError } from '@/lib/team/invite-revoke';
 import { revokeInvite } from '@/actions/team-actions';
 import { SettingsLink } from '@/components/ui/SettingsLink';
+import { FieldError } from '@/components/ui/FieldError';
 import { BookOpen } from 'lucide-react';
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
@@ -36,9 +37,9 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <AppHeader title={t('title')} backHref="/app/more" />
-      <PageContainer>
+      <PageContainer width="reading" className="page-enter">
         <SettingsLink href="/app/team/me" title={t('myTeaching')} icon={<BookOpen className="size-6" aria-hidden="true" />} />
-        {error && <p role="alert" className="rounded-xl bg-danger-tint p-3 text-danger">{t(`revokeErrors.${error}`)}</p>}
+        {error && <FieldError id="team-error" message={t(`revokeErrors.${error}`)} />}
         <TeamView revokeInvite={revokeInvite} teachers={teachers.map(teacher => ({ id: teacher.userId, name: teacher.name, phone: teacher.phone, email: teacher.email,
           joined: date.format(new Date(teacher.joinedAt)), number: (page - 1) * PAGE_SIZE + teachers.indexOf(teacher) + 1 }))}
           pagination={<Pagination basePath="/app/team" page={page} pages={pages} />}

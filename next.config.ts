@@ -19,6 +19,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: false, // Keep the development indicator clear of the bottom navigation.
   poweredByHeader: false, // do not advertise "X-Powered-By: Next.js"
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

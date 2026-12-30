@@ -2,6 +2,10 @@
 
 import { useActionState, useState } from "react";
 import type { ChangeEvent } from "react";
+import { Button } from '@/components/ui/Button';
+import { Checkbox } from '@/components/ui/Checkbox';
+import { FieldError } from '@/components/ui/FieldError';
+import { Banner } from '@/components/ui/Banner';
 import {
   EMPTY_STUDENT_FORM,
   type StudentFormState,
@@ -31,6 +35,7 @@ export function StudentForm({
   batches,
   groups,
   labels,
+  title,
   initialValues,
 }: {
   action: (
@@ -40,6 +45,7 @@ export function StudentForm({
   batches: { id: string; name: string }[];
   groups: { id: string; name: string }[];
   labels: StudentFormLabels;
+  title?: string;
   initialValues?: StudentFormValues;
 }) {
   const [state, formAction, pending] = useActionState(
@@ -66,17 +72,14 @@ export function StudentForm({
 
   return (
     <form action={formAction} className="surface-card flex flex-col gap-5 p-5 sm:p-7">
+      {title && <h2 className="type-section border-b border-line pb-4 text-ink">{title}</h2>}
       {message && (
-        <p id="form-error" role="alert" className="rounded-xl border border-line bg-field p-3 text-base font-medium text-ink">
-          {message}
-        </p>
+        <FieldError id="form-error" message={message} occurrence={state} />
       )}
 
       {hasDuplicate && (
-        <div
-          role="alert"
-          className="flex flex-col gap-2 rounded-xl border border-line-strong bg-field p-4"
-        >
+        <Banner tone="warning">
+        <div className="flex flex-col gap-2">
           <p className="text-base font-semibold">{labels.duplicateTitle}</p>
           <ul className="list-disc ps-5 text-base">
             {state.duplicateNames.map((n, i) => (
@@ -84,7 +87,7 @@ export function StudentForm({
             ))}
           </ul>
           <p className="text-base text-ink-soft">{labels.duplicateHelp}</p>
-        </div>
+        </div></Banner>
       )}
 
       <div className="flex flex-col gap-2">
@@ -170,35 +173,32 @@ export function StudentForm({
       </div>
 
       <label className="flex items-start gap-3 text-base">
-        <input
-          type="checkbox"
+        <Checkbox
           name="consent"
           required
           checked={consent}
           onChange={event => setConsent(event.target.checked)}
-          className="focus-ring mt-1 size-6 shrink-0 accent-brand"
+          className="mt-1"
         />
         <span>{labels.consent}</span>
       </label>
 
       {hasDuplicate ? (
-        <button
+        <Button
           type="submit"
           name="confirmDuplicate"
           value="true"
-          disabled={pending}
-          className="tap focus-ring w-full rounded-xl bg-brand px-4 py-3 text-base font-semibold text-brand-ink disabled:opacity-60"
+          loading={pending}
         >
           {pending ? labels.saving : labels.addAnyway}
-        </button>
+        </Button>
       ) : (
-        <button
+        <Button
           type="submit"
-          disabled={pending}
-          className="tap focus-ring w-full rounded-xl bg-brand px-4 py-3 text-base font-semibold text-brand-ink disabled:opacity-60"
+          loading={pending}
         >
           {pending ? labels.saving : labels.submit}
-        </button>
+        </Button>
       )}
     </form>
   );

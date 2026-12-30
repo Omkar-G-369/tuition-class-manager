@@ -5,6 +5,7 @@ import { useFormStatus } from 'react-dom';
 import { Trash2, TriangleAlert } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
+import { FieldError } from '@/components/ui/FieldError';
 
 function RemoveControls({ confirmed, cancel, remove, removing, onCancel }: {
   confirmed: boolean; cancel: string; remove: string; removing: string; onCancel: () => void;
@@ -46,7 +47,7 @@ export function RemoveStudentModal({ studentName, id, labels, removeStudent, err
               <p className="mt-1 text-sm text-ink-soft">{labels.description}</p>
             </div>
           </div>
-          {error && <p role="alert" className="rounded-xl border border-danger/30 bg-danger-tint p-3 text-danger">{error}</p>}
+          {error && <FieldError id="remove-student-error" message={error} />}
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-field p-3">
             <input type="checkbox" name="confirm" value="yes" required checked={confirmed}
               onChange={event => setConfirmed(event.target.checked)}

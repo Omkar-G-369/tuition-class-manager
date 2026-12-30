@@ -9,8 +9,8 @@ type Item = { label: string; accessibleLabel?: string; href: string; icon: React
 export function BottomTabs({ label, Items }: { label: string; Items: Item[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={label} className="fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-nav">
-      <ul className="mx-auto grid max-w-md grid-cols-5 px-1 py-2">
+    <nav data-bottom-tabs aria-label={label} className="safe-bottom fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t border-line bg-surface shadow-nav">
+      <ul className="mx-auto grid max-w-xl grid-cols-5 px-1 py-1.5 sm:py-2">
         {Items.map(item => {
           const active = item.href === '/app' ? pathname === '/app'
             : pathname === item.href || pathname.startsWith(item.href + '/');

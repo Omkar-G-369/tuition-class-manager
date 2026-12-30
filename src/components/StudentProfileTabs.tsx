@@ -33,13 +33,13 @@ export function StudentProfileTabs({ children }: { children: ReactNode }) {
 
   return (
     <section className="flex min-w-0 flex-col gap-4">
-      <div role="tablist" aria-label={t('tabsLabel')} className="grid grid-cols-4 gap-1 rounded-2xl border border-line bg-field p-1">
+      <div role="tablist" aria-label={t('tabsLabel')} className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-field p-1 sm:grid-cols-4">
         {tabKeys.map((key, index) => (
           <button key={key} id={`${id}-tab-${key}`} type="button" role="tab"
             aria-selected={selected === key} aria-controls={`${id}-panel-${key}`}
             tabIndex={selected === key ? 0 : -1} onClick={() => setSelected(key)}
             onKeyDown={event => handleKeyDown(event, index)}
-            className={`tap focus-ring flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center text-sm leading-snug transition-colors duration-150 motion-reduce:transition-none ${selected === key ? 'bg-brand-tint font-bold text-brand' : 'font-medium text-ink-soft hover:bg-surface'}`}>
+            className={`focus-ring flex min-h-11 min-w-0 items-center justify-start gap-2 rounded-xl px-3 py-2 text-start text-sm leading-snug transition-colors duration-150 motion-reduce:transition-none ${selected === key ? 'bg-brand-tint font-bold text-brand' : 'font-medium text-ink-soft hover:bg-surface'}`}>
             {icons[key]}<span className="break-words">{t(key)}</span>
           </button>
         ))}

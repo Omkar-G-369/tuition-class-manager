@@ -46,8 +46,8 @@ export default async function AddNewStudent() {
   return (
     <>
         <AppHeader title={t('add')} backHref='/app/students' />
-        <PageContainer>
-            <StudentForm action={createStudent} labels={labels} batches={data ?? []} groups={groups ?? []} /> 
+        <PageContainer width="reading" className="page-enter">
+            <StudentForm title={t('add')} action={createStudent} labels={labels} batches={data ?? []} groups={groups ?? []} />
         </PageContainer>
     </>
   )

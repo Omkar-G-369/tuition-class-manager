@@ -19,13 +19,15 @@ export default async function LoginPage({ searchParams }: Props) {
   const t = await getTranslations('Login');
   const common = await getTranslations('Common');
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-5 px-4 py-8">
-      <header className="hero-panel flex flex-col items-start gap-3 p-5 sm:p-6">
+    <main className="page-enter mx-auto flex min-h-dvh w-full max-w-lg flex-col justify-center gap-5 px-4 py-8 sm:px-6">
+      <header className="hero-panel flex flex-col items-start gap-4 p-6 sm:p-8">
         <div className="relative z-10 flex items-center gap-3 text-brand">
           <BrandMark /><span className="text-xl font-bold">{common('appName')}</span>
         </div>
-        <h1 className="type-page relative z-10 text-ink">{t('title')}</h1>
-        <p className="relative z-10 text-ink-soft">{t('subtitle')}</p>
+        <div className="relative z-10">
+          <h1 className="type-page text-ink">{t('title')}</h1>
+          <p className="mt-1 text-ink-soft">{t('subtitle')}</p>
+        </div>
       </header>
       <Card className="flex flex-col gap-4">
         {hasError && <FieldError id="login-error" message={t('authFailed')} />}

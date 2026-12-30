@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SettingsLink } from '@/components/ui/SettingsLink';
 import { getMyClass } from '@/lib/classes/classes';
+import { PageIntro } from '@/components/ui/PageIntro';
 
 export default async function MoreFeaturePage() {
   const tabs = await getTranslations('Tabs');
@@ -20,23 +21,17 @@ export default async function MoreFeaturePage() {
   return (
     <>
       <AppHeader title={tabs('more')} />
-      <PageContainer className="gap-6">
-        <section className="hero-panel flex items-center gap-4 p-5 sm:p-7">
-          <span className="relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-brand-ink">
-            <Settings2 className="size-7" aria-hidden="true" />
-          </span>
-          <div className="relative z-10 min-w-0">
-            <h2 className="break-words text-2xl font-bold tracking-tight text-ink">{tabs('more')}</h2>
-            {myClass && <p className="break-words text-sm font-medium text-ink-soft">{myClass.name}</p>}
-          </div>
-        </section>
+      <PageContainer width="reading" className="page-enter gap-6">
+        <PageIntro title={tabs('more')} description={myClass?.name} icon={<Settings2 className="size-6" />} />
         {myClass?.role === 'owner' && (
           <section className="flex flex-col gap-3">
             <h2 className="type-section text-ink">{team('title')}</h2>
-            <SettingsLink href="/app/team" title={team('moreLink')} description={team('teamSummary')}
+            <div className="surface-card divide-y divide-line overflow-hidden">
+            <SettingsLink grouped href="/app/team" title={team('moreLink')} description={team('teamSummary')}
               icon={<UsersRound className="size-6" aria-hidden="true" />} />
-            <SettingsLink href="/app/groups" title={groups('title')} description={groups('intro')}
+            <SettingsLink grouped href="/app/groups" title={groups('title')} description={groups('intro')}
               icon={<Layers className="size-6" aria-hidden="true" />} />
+            </div>
           </section>
         )}
         <section className="flex flex-col gap-3">
@@ -49,10 +44,10 @@ export default async function MoreFeaturePage() {
             {common('account')}
           </h2>
           <SettingsLink href="/app/profile" title={profile('title')} icon={<UserRound className="size-6" aria-hidden="true" />} />
-          <form action={signOut} className="flex flex-col gap-2 border-t border-line pt-4">
-            <button className="tap focus-ring rounded-xl border border-line-strong bg-field px-4 py-3 font-semibold text-ink"
+          <form action={signOut} className="flex flex-wrap gap-2 border-t border-line pt-4">
+            <button className="tap focus-ring rounded-xl border border-line-strong bg-field px-4 py-2 font-medium text-ink"
               type="submit" name="scope" value="local">{t('signOut')}</button>
-            <button className="tap focus-ring rounded-xl px-4 py-3 font-semibold text-danger hover:bg-danger-tint"
+            <button className="tap focus-ring rounded-xl px-4 py-2 font-medium text-danger hover:bg-danger-tint"
               type="submit" name="scope" value="global">{t('signOutAll')}</button>
           </form>
         </Card>
