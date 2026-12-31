@@ -8,6 +8,9 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { SettingsLink } from '@/components/ui/SettingsLink';
 import { getMyClass } from '@/lib/classes/classes';
 import { PageIntro } from '@/components/ui/PageIntro';
+import { NotificationToggle } from '@/components/NotificationToggle';
+import { savePushSubscription, removePushSubscription } from '@/actions/push-actions';
+import { getPushEnv } from '@/lib/push/push-config';
 
 export default async function MoreFeaturePage() {
   const tabs = await getTranslations('Tabs');
@@ -18,12 +21,17 @@ export default async function MoreFeaturePage() {
   const groups = await getTranslations('Groups');
   const parentSettings = await getTranslations('ParentSettings');
   const myClass = await getMyClass();
+  const notifications = await getTranslations('Notifications');
+  const pushEnv = getPushEnv();
 
   return (
     <>
       <AppHeader title={tabs('more')} />
       <PageContainer width="reading" className="page-enter gap-6">
         <PageIntro title={tabs('more')} description={myClass?.name} icon={<Settings2 className="size-6" />} />
+        {pushEnv && <NotificationToggle vapidPublicKey={pushEnv.publicKey} save={savePushSubscription} remove={removePushSubscription}
+          labels={{ title: notifications('title'), help: notifications('help'), enable: notifications('enable'), disable: notifications('disable'),
+            on: notifications('on'), off: notifications('off'), blocked: notifications('blocked'), unsupported: notifications('unsupported'), error: notifications('error') }} />}
         <SettingsLink href="/app/settings/parent-details" title={parentSettings('title')} description={parentSettings('intro')}
           icon={<Settings2 className="size-6" aria-hidden="true" />} />
         {myClass?.role === 'owner' && (

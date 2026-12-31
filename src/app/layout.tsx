@@ -10,7 +10,6 @@ import "./globals.css";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { NavigationProgress } from "@/components/NavigationProgress";
 import { Suspense } from "react";
-import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
 const geist = localFont({
   src: "./fonts/geist-latin.woff2",
