@@ -8,6 +8,7 @@ import {
 } from "@/lib/attendance/attendance-schemas";
 import { parseGroupFilter, groupValue } from "@/lib/groups/group-filter";
 import { requireUserClass } from "@/lib/auth/authorized-class";
+import { notifyOwnersAttendanceSaved } from '@/lib/push/notify';
 
 export async function saveAttendance(formData: FormData) {
   const { supabase, myClass } = await requireUserClass();
@@ -67,5 +68,13 @@ export async function saveAttendance(formData: FormData) {
             : "unknown",
       ),
     );
+  await notifyOwnersAttendanceSaved({
+    supabase,
+    classId: myClass.id,
+    batchId: batch,
+    sessionId: session,
+    date,
+    absent: entries.filter(entry => entry.status === 'absent').length,
+  });
   redirect(back() + "&saved=1");
 }
