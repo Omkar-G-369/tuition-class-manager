@@ -45,6 +45,11 @@
     }
   },
   "AttendanceSheet": {
+    "overview": "Attendance overview",
+    "studentCount": "{count} students",
+    "markedLabel": "Marked",
+    "students": "Show students",
+    "noBatches": "No active batches.",
     "empty": "No students to show for this selection.",
     "saved": "Attendance saved.",
     "startsPresent": "Unmarked students start as Present. Review before saving.",

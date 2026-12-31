@@ -68,6 +68,10 @@ export function StudentForm({
   const hasDuplicate = state.duplicateNames.length > 0
     && values.name === state.values.name
     && values.parentPhone === state.values.parentPhone;
+  const changed = !initialValues || Object.keys(initialValues).some(key => {
+    const field = key as keyof StudentFormValues;
+    return (values[field] ?? '') !== (initialValues[field] ?? '');
+  });
   const field = "field-control focus-ring text-base text-ink";
 
   return (
@@ -189,6 +193,7 @@ export function StudentForm({
           name="confirmDuplicate"
           value="true"
           loading={pending}
+          disabled={!changed || !consent}
         >
           {pending ? labels.saving : labels.addAnyway}
         </Button>
@@ -196,6 +201,7 @@ export function StudentForm({
         <Button
           type="submit"
           loading={pending}
+          disabled={!changed || !consent}
         >
           {pending ? labels.saving : labels.submit}
         </Button>

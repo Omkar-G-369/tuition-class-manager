@@ -218,7 +218,7 @@ export default async function BatchAttendance({
         </p>
         {rows.length > 0 && (
           <AttendanceSheetForm
-            key={`${batchId}-${date}-${groupValue(filter)}-${page}`}
+            key={`${batchId}-${sessionId}-${date}-${groupValue(filter)}-${page}`}
             students={rows.map((student) => ({
               id: student.id,
               name: student.display_name,

@@ -19,7 +19,7 @@ export const proxy = async(request: NextRequest) => {
     requestHeaders.set('x-nonce', nonce);
     requestHeaders.set('Content-Security-Policy', csp);
 
-    let response = NextResponse.next({ request: {headers: request.headers} });
+    let response = NextResponse.next({ request: { headers: requestHeaders } });
     response.headers.set('Content-Security-Policy', csp);
 
     let signedIn = false;

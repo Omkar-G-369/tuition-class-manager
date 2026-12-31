@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+.avatar-rose { background: light-dark(#fce4ed, #482b38); color: light-dark(#973455, #ffafca); }
+.avatar-amber { background: light-dark(#ffedcf, #42331e); color: light-dark(#805100, #ffd28a); }
+.avatar-teal { background: light-dark(#d9f2f4, #193c42); color: light-dark(#17616b, #83d8df); }
+
 /* Theme colours are shared by every screen, including the system dark theme. */
 :root,
 [data-theme='light'] {

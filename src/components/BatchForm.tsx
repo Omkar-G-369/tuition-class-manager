@@ -35,7 +35,7 @@ export async function BatchForm({ action, submitLabel, id, values, error }: {
             label={<>{name === 'timing' ? t('timingNote') : t(`fields.${name}`)} {!required && <span className="text-sm font-normal text-ink-soft">({t('optional')})</span>}</>} />
         ))}
       </div>
-      <div className="border-t border-line pt-4"><div className="w-fit max-w-full"><SubmitButton label={submitLabel} pendingLabel={common('saving')} /></div></div>
+      <div className="border-t border-line pt-4"><div className="w-fit max-w-full"><SubmitButton label={submitLabel} pendingLabel={common('saving')} trackChanges={Boolean(id)} /></div></div>
     </FormPanel>
   );
 }

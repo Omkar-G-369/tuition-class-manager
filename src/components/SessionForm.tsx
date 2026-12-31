@@ -5,6 +5,7 @@ import { weekdayLabel } from '@/lib/sessions/session-schemas';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { SubmitButton } from '@/components/ui/SubmitButton';
 
 export async function SessionForm({ batchId, session }: { batchId: string; session?: {
   id: string; name: string; weekdays: number[]; start_time: string | null; end_time: string | null;
@@ -12,6 +13,7 @@ export async function SessionForm({ batchId, session }: { batchId: string; sessi
   const t = await getTranslations('Sessions');
   const batches = await getTranslations('Batches');
   const locale = await getLocale();
+  const common = await getTranslations('Common');
   const form = <>
     <form action={saveSession} className="flex flex-col gap-4">
       <input type="hidden" name="batchId" value={batchId} />
@@ -39,7 +41,7 @@ export async function SessionForm({ batchId, session }: { batchId: string; sessi
         </label>
       </div>
       <div className="border-t border-line pt-3">
-        <Button type="submit">{session ? t('edit') : t('add')}</Button>
+        <div className="w-fit"><SubmitButton label={session ? t('edit') : t('add')} pendingLabel={common('saving')} trackChanges={Boolean(session)} /></div>
       </div>
     </form>
     {session && <form action={archiveSession} className="border-t border-line pt-3">

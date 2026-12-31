@@ -5,7 +5,7 @@ import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { FormPanel } from '@/components/ui/FormPanel';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { SubmitButton } from '@/components/ui/SubmitButton';
 import { Avatar } from '@/components/ui/Avatar';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { FieldError } from '@/components/ui/FieldError';
@@ -28,6 +28,7 @@ export async function TeacherAssignments({ target, searchParams }: {
   const id = me ? user.id : parseUuid(target);
   if (!id) notFound();
   const t = await getTranslations('Team');
+  const common = await getTranslations('Common');
   const teacher = me ? null : await findTeacher(supabase, myClass.id, id);
   if (!me && !teacher) notFound();
   const own = me ? await supabase.from('profiles').select('display_name, phone, email').eq('user_id', user.id).maybeSingle() : null;
@@ -69,7 +70,7 @@ export async function TeacherAssignments({ target, searchParams }: {
         <span className="break-words">{b.name}</span>
       </label>
     ))}
-    <Button type="submit">{t('saveBatches')}</Button>
+    <div className="w-fit"><SubmitButton label={t('saveBatches')} pendingLabel={common('saving')} trackChanges /></div>
   </FormPanel>;
   return <>
     <AppHeader title={t('teacherProfile')} backHref="/app/team" />
