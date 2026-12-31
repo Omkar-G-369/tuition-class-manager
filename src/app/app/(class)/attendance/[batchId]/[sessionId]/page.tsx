@@ -31,6 +31,7 @@ import { CalendarCheck, Info, UsersRound } from "lucide-react";
 import { FieldError } from "@/components/ui/FieldError";
 import { Banner } from "@/components/ui/Banner";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { timed } from '@/lib/dev/timing';
 
 export default async function BatchAttendance({
   params,
@@ -52,16 +53,6 @@ export default async function BatchAttendance({
   const batchId = parseUuid(route.batchId);
   const sessionId = parseUuid(route.sessionId);
   if (!myClass || !batchId || !sessionId) notFound();
-  const { data: session, error: sessionError } = await supabase
-    .from("batch_sessions")
-    .select("id, name, start_time, end_time")
-    .eq("class_id", myClass.id)
-    .eq("batch_id", batchId)
-    .eq("id", sessionId)
-    .is("archived_at", null)
-    .maybeSingle();
-  if (sessionError) throw new Error("Could not load session");
-  if (!session) notFound();
   const query = await searchParams;
   const today = todayIST();
   const requestedDate = parseAttendanceDate(query.date);
@@ -72,42 +63,42 @@ export default async function BatchAttendance({
   const filter = parseGroupFilter(query.group);
   const path = `/app/attendance/${batchId}/${sessionId}`;
   const error = parseAttendanceError(query.error);
-  const [batch, groups, total] = await Promise.all([
-    supabase
+  const [batch, groups, sessionResult, total] = await Promise.all([
+    timed('attendance.batch', () => supabase
       .from("batches")
       .select("id, name")
       .eq("class_id", myClass.id)
       .eq("id", batchId)
-      .maybeSingle(),
-    supabase
+      .maybeSingle()),
+    timed('attendance.groups', () => supabase
       .from("student_groups")
       .select("id, name")
       .eq("class_id", myClass.id)
       .is("archived_at", null)
-      .order("name"),
-    supabase
+      .order("name")),
+    timed('attendance.session', () => supabase.from('batch_sessions')
+      .select('id, name, start_time, end_time').eq('class_id', myClass.id)
+      .eq('batch_id', batchId).eq('id', sessionId).is('archived_at', null).maybeSingle()),
+    timed('attendance.total', () => supabase
       .from("enrollments")
       .select("id", { count: "exact", head: true })
       .eq("class_id", myClass.id)
       .eq("batch_id", batchId)
-      .eq("status", "active"),
+      .eq("status", "active")),
   ]);
-  if (batch.error || groups.error || total.error)
+  if (batch.error || groups.error || total.error || sessionResult.error)
     throw new Error("Could not load attendance");
   if (!batch.data) notFound();
-  const count = supabase
+  const session = sessionResult.data;
+  if (!session) notFound();
+  const count = () => supabase
     .from("enrollments")
     .select("id", { count: "exact", head: true })
     .eq("class_id", myClass.id)
     .eq("batch_id", batchId)
     .eq("status", "active");
-  const filteredCount =
-    filter.kind === "group"
-      ? count.eq("group_id", filter.id)
-      : filter.kind === "none"
-        ? count.is("group_id", null)
-        : count;
-  const countResult = await filteredCount;
+  const countResult = filter.kind === 'all' ? total : await timed('attendance.filteredCount', () =>
+    filter.kind === 'group' ? count().eq('group_id', filter.id) : count().is('group_id', null));
   if (countResult.error) throw new Error("Could not count students");
   const pages = totalPages(countResult.count ?? 0);
   const requested = parsePage(query.page);
@@ -126,14 +117,14 @@ export default async function BatchAttendance({
       : filter.kind === "none"
         ? list.is("group_id", null)
         : list;
-  const students = await filtered
+  const students = await timed('attendance.students', () => filtered
     .order("display_name")
     .order("id")
-    .range(from, to);
+    .range(from, to));
   if (students.error) throw new Error("Could not load students");
   const rows = students.data ?? [];
   const attendance = rows.length
-    ? await supabase
+    ? await timed('attendance.marks', () => supabase
         .from("attendance")
         .select("enrollment_id, status")
         .eq("class_id", myClass.id)
@@ -143,7 +134,7 @@ export default async function BatchAttendance({
         .in(
           "enrollment_id",
           rows.map((r) => r.id),
-        )
+        ))
     : null;
   if (attendance?.error) throw new Error("Could not load marks");
   const marks = new Map(

@@ -1,11 +1,9 @@
 'use server';
 
-import { requireUser } from "@/lib/auth/auth";
 import { batchDbErrorCode, parseBatch } from "@/lib/classes/batch-schemas";
-import { getMyClass } from "@/lib/classes/classes";
 import { parseUuid } from "@/lib/shared/ids";
 import { redirect } from "next/navigation";
-import { requireOwnerClass } from "./shared/AuthorizedClass";
+import { requireOwnerClass } from "@/lib/auth/authorized-class";
 
 
 const readBatchForm = (formData: FormData) => {

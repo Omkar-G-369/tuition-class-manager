@@ -5,7 +5,7 @@
 // which asks Supabase directly and notices a signed-out or removed user.
 import { createServerClient } from '@supabase/ssr';
 import type { NextRequest, NextResponse } from 'next/server';
-import { getPublicEnv } from '@/lib/security/env';
+import { getPublicEnv } from '../security/env';
 
 export type SessionResult = { signedIn: boolean };
 

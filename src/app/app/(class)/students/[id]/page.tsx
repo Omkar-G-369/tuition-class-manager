@@ -14,6 +14,7 @@ import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { parseRemoveError } from '@/lib/students/student-remove';
 import { revokeStudent } from '@/actions/student-actions';
+import { getParentContacts } from '@/lib/students/parent-contacts';
 
 type Props = { 
   params: Promise<{ id: string }>; 
@@ -31,11 +32,12 @@ export default async function StudentPage({ params, searchParams }: Props) {
 
   const { data: s, error: loadError } = await supabase
     .from('enrollments')
-    .select('id, class_id, display_name, parent_name, parent_phone, batch_id, group_id, status, students(student_code)')
+    .select('id, class_id, display_name, batch_id, group_id, status, students(student_code)')
     .eq('class_id', myClass.id).eq('id', id)
     .maybeSingle();
   if (loadError) throw new Error('could not load the student');
   if (!s) notFound(); // missing, or in another class: the same answer for both
+  const [contact] = await getParentContacts(supabase, myClass.id, [id]);
 
   const canEdit = myClass?.role === 'owner' && myClass.id === s.class_id && s.status !== 'revoked';
   let batch: string | null = null;
@@ -112,8 +114,8 @@ export default async function StudentPage({ params, searchParams }: Props) {
               <h2 className="type-section text-ink">{profile('contact')}</h2>
             </div>
             <dl className="grid grid-cols-1 gap-5 border-t border-line pt-4 sm:grid-cols-2">
-              {row(t('fields.parentName'), s.parent_name)}
-              {row(t('fields.parentPhone'), s.parent_phone)}
+              {row(t('fields.parentName'), myClass.role === 'teacher' && !contact?.parent_name ? groups('parentHidden') : contact?.parent_name)}
+              {row(t('fields.parentPhone'), myClass.role === 'teacher' && !contact?.parent_phone ? groups('parentHidden') : contact?.parent_phone)}
               {row(t('fields.batch'), batch)}
               {row(groups('title'), group || groups('none'))}
               {row(t('studentId'), code)}

@@ -7,6 +7,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
 import { parseUuid } from '@/lib/shared/ids';
+import { getParentContacts } from '@/lib/students/parent-contacts';
 
 export default async function EditStudentPage({ params }: { params: Promise<{ id: string }> }) {
   const id = parseUuid((await params).id);
@@ -16,10 +17,11 @@ export default async function EditStudentPage({ params }: { params: Promise<{ id
   if (!myClass || myClass.role !== 'owner') notFound();
 
   const { data: student, error } = await supabase.from('enrollments')
-    .select('id, display_name, parent_name, parent_phone, batch_id, group_id, status')
+    .select('id, display_name, batch_id, group_id, status')
     .eq('id', id).eq('class_id', myClass.id).neq('status', 'revoked').maybeSingle();
   if (error) throw new Error('could not load student');
   if (!student) notFound();
+  const [contact] = await getParentContacts(supabase, myClass.id, [id]);
 
   const { data: batches, error: batchError } = await supabase.from('batches')
     .select('id, name, archived_at').eq('class_id', myClass.id).order('created_at', { ascending: true });
@@ -50,8 +52,8 @@ export default async function EditStudentPage({ params }: { params: Promise<{ id
       <PageContainer width="reading" className="page-enter">
         <StudentForm key={id} title={profile('edit')} action={updateStudent.bind(null, id)} labels={labels} batches={availableBatches} groups={groups ?? []}
           initialValues={{
-            name: student.display_name, parentName: student.parent_name ?? '',
-            parentPhone: student.parent_phone ?? '', batchId: student.batch_id ?? '', groupId: student.group_id ?? '',
+            name: student.display_name, parentName: contact?.parent_name ?? '',
+            parentPhone: contact?.parent_phone ?? '', batchId: student.batch_id ?? '', groupId: student.group_id ?? '',
           }} />
       </PageContainer>
     </>

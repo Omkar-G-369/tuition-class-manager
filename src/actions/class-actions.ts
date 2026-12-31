@@ -26,5 +26,5 @@ export const createClass = async(formData: FormData) => {
         redirect(code === 'not_signed_in' ? '/login' : `/app/new-class?error=${code}`);
     }
 
-    redirect('/app/class');
+    redirect('/app');
 }

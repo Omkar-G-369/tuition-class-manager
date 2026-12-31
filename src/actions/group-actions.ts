@@ -1,10 +1,8 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { requireUser } from '@/lib/auth/auth';
-import { getMyClass } from '@/lib/classes/classes';
 import { groupDbErrorCode, parseGroupId, parseGroupName } from '@/lib/groups/group-schemas';
-import { requireOwnerClass } from './shared/AuthorizedClass';
+import { requireOwnerClass } from '@/lib/auth/authorized-class';
 
 
 

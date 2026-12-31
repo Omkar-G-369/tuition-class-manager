@@ -1,4 +1,30 @@
 {
+  "Notifications": {
+    "title": "Notifications",
+    "help": "Get a message on this device when attendance is saved by a teacher.",
+    "enable": "Turn on",
+    "disable": "Turn off",
+    "on": "Notifications are on",
+    "off": "Notifications are off",
+    "blocked": "Notifications are blocked for this site. Allow them in your browser settings, then come back.",
+    "unsupported": "This browser cannot show notifications. On iPhone, add ClassPro to the Home Screen first and open it from there.",
+    "error": "Could not change notifications. Please try again."
+  },
+  "Push": {
+    "attendanceTitle": "Attendance saved",
+    "attendanceBody": "{batch}: {absent} absent"
+  },
+  "ParentSettings": {
+    "hidden": "Hidden",
+    "name_only": "Parent name only",
+    "name_and_phone": "Parent name and phone",
+    "title": "Teacher access to parent details",
+    "intro": "Choose which parent details teachers can see for students in their batches.",
+    "save": "Save setting",
+    "saved": "Setting saved.",
+    "error": "Could not save the setting.",
+    "parentHidden": "Hidden by the owner"
+  },
   "Sessions": {
     "title": "Sessions",
     "add": "Add session",
@@ -108,7 +134,11 @@
     "myTeaching": "My teaching",
     "myBatches": "My batches",
     "otherBatches": "Other batches",
-    "revokeErrors": {"not_allowed":"Invitation not found or already used or cancelled.","not_found":"Only the class owner can cancel invitations.","unknown":"Could not cancel the invitation."},
+    "revokeErrors": {
+      "not_allowed": "Invitation not found or already used or cancelled.",
+      "not_found": "Only the class owner can cancel invitations.",
+      "unknown": "Could not cancel the invitation."
+    },
     "teamSummary": "Manage your teachers and invitations.",
     "teachersTab": "Teachers",
     "requestsTab": "Requests",
@@ -192,15 +222,13 @@
     "inactive": "Inactive",
     "revoked": "Revoked"
   },
-
-    "ErrorPage": {
-      "title": "Something went wrong",
-      "message": "We couldn’t load this page. Try again or return to the home page.",
-      "retry": "Try again",
-      "home": "Go to home",
-      "reference": "Reference {reference}"
-    },
-
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "message": "We couldn’t load this page. Try again or return to the home page.",
+    "retry": "Try again",
+    "home": "Go to home",
+    "reference": "Reference {reference}"
+  },
   "Common": {
     "dismissNotification": "Dismiss notification",
     "loading": "Loading…",
@@ -304,7 +332,7 @@
       "timing": "Timing"
     },
     "subPageTitle": {
-      "batchPage" : "{batch}"
+      "batchPage": "{batch}"
     },
     "placeholders": {
       "name": "Std 8 Maths",

@@ -7,6 +7,7 @@ import { parseStudent } from '@/lib/students/student-schemas';
 import { parseUuid } from '@/lib/shared/ids';
 import type { StudentFormState, StudentFormValues } from '@/lib/students/student-form-state';
 import { studentDbErrorCode } from '@/lib/students/student-rpc';
+import { getParentContacts } from '@/lib/students/parent-contacts';
 
 const text = (value: FormDataEntryValue | null) => typeof value === 'string' ? value : '';
 
@@ -59,14 +60,19 @@ export async function updateStudent(
     && previous.values.name === values.name
     && previous.values.parentPhone === values.parentPhone;
   if (phone && !confirmed) {
-    const { data: matches, error } = await supabase.from('enrollments')
-      .select('display_name')
-      .eq('class_id', myClass.id)
-      .eq('name_norm', normalizedName(parsed.data.name))
-      .eq('parent_phone_norm', phone)
-      .neq('id', id).neq('status', 'revoked').limit(5);
-    if (error) return fail('unknown');
-    if (matches?.length) return fail(null, matches.map(row => row.display_name));
+    const matches: string[] = [];
+    for (let offset = 0; ; offset += 100) {
+      const { data: candidates, error } = await supabase.from('enrollments')
+        .select('id, display_name').eq('class_id', myClass.id)
+        .neq('id', id).neq('status', 'revoked').order('id').range(offset, offset + 99);
+      if (error || !candidates) return fail('unknown');
+      const sameName = candidates.filter(row => normalizedName(row.display_name) === normalizedName(parsed.data.name));
+      const contacts = await getParentContacts(supabase, myClass.id, sameName.map(row => row.id));
+      const matchingIds = new Set(contacts.filter(row => normalizedPhone(row.parent_phone ?? '') === phone).map(row => row.enrollment_id));
+      matches.push(...sameName.filter(row => matchingIds.has(row.id)).map(row => row.display_name));
+      if (matches.length >= 5 || candidates.length < 100) break;
+    }
+    if (matches.length) return fail(null, matches.slice(0, 5));
   }
 
   const { data: updated, error } = await supabase.from('enrollments').update({

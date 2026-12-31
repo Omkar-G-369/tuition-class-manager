@@ -7,8 +7,7 @@ import { BottomTabs } from '@/components/BottomTabs';
 import { House, CalendarCheck, Wallet, BookOpen, Ellipsis } from 'lucide-react';
 
 export default async function ClassLayout({ children }: { children: ReactNode }) {
-  await requireProfile();
-  const myClass = await getMyClass();
+  const [, myClass] = await Promise.all([requireProfile(), getMyClass()]);
   if (!myClass) redirect('/app/new-class');
   const t = await getTranslations('Tabs');
   const Items = [

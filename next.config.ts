@@ -21,8 +21,16 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false, // Keep the development indicator clear of the bottom navigation.
   poweredByHeader: false, // do not advertise "X-Powered-By: Next.js"
+
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/sw.js', headers: [
+        { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+        { key: 'Content-Type', value: 'text/javascript; charset=utf-8' },
+      ]},
+      { source: '/icons/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
+    ];
   },
 };
 

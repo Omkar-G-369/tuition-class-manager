@@ -10,7 +10,7 @@ export function BottomTabs({ label, Items }: { label: string; Items: Item[] }) {
   const pathname = usePathname();
   return (
     <nav data-bottom-tabs aria-label={label} className="fixed inset-x-0 bottom-3 mx-1 z-40 rounded-full border border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-nav sm:inset-x-4 sm:bottom-3 sm:mx-auto sm:max-w-xl sm:rounded-full sm:pb-0">
-      <ul className="mx-auto grid max-w-xl grid-cols-5 px-1  ">
+      <ul className="mx-auto grid max-w-xl grid-cols-5 px-1">
         {Items.map(item => {
           const active = item.href === '/app' ? pathname === '/app'
             : pathname === item.href || pathname.startsWith(item.href + '/');

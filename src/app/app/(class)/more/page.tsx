@@ -16,6 +16,7 @@ export default async function MoreFeaturePage() {
   const team = await getTranslations('Team');
   const profile = await getTranslations('Profile');
   const groups = await getTranslations('Groups');
+  const parentSettings = await getTranslations('ParentSettings');
   const myClass = await getMyClass();
 
   return (
@@ -23,6 +24,8 @@ export default async function MoreFeaturePage() {
       <AppHeader title={tabs('more')} />
       <PageContainer width="reading" className="page-enter gap-6">
         <PageIntro title={tabs('more')} description={myClass?.name} icon={<Settings2 className="size-6" />} />
+        <SettingsLink href="/app/settings/parent-details" title={parentSettings('title')} description={parentSettings('intro')}
+          icon={<Settings2 className="size-6" aria-hidden="true" />} />
         {myClass?.role === 'owner' && (
           <section className="flex flex-col gap-3">
             <h2 className="type-section text-ink">{team('title')}</h2>

@@ -1,6 +1,7 @@
 import 'server-only'
 import { requireUser } from '../auth/auth'
 import { cache } from 'react'
+import { timed } from '@/lib/dev/timing'
 
 export type MyClass = {
     id: string,
@@ -8,7 +9,7 @@ export type MyClass = {
     role: 'owner' | 'teacher';
 };
 
-export const getMyClass = cache(async (): Promise<MyClass | null> => {
+export const getMyClass = cache(() => timed('getMyClass', async (): Promise<MyClass | null> => {
     const { supabase, user } = await requireUser();
 
     const { data, error } = await supabase
@@ -27,4 +28,4 @@ export const getMyClass = cache(async (): Promise<MyClass | null> => {
         if(!row || !member) return null;
 
         return { id: row.id, name: row.name, role: member.role }
-});
+}));

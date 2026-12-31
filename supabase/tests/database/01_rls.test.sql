@@ -129,9 +129,9 @@ select is_empty($$select c.relname from pg_class c join pg_namespace n on n.oid 
   'G9: anon holds no privilege on any table or sequence');
 
 select is_empty($$select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
-  where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('students', 'classes', 'profiles')
+  where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('students', 'classes', 'profiles', 'push_subscriptions')
     and not exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'class_id' and not a.attisdropped)$$,
-  'G10: every public table has class_id (reviewed exceptions: students, classes, profiles)');
+  'G10: every public table has class_id (reviewed exceptions: students, classes, profiles, push_subscriptions)');
 
 select is_empty($$select 1 where exists (
     select 1 from pg_policies where schemaname in ('public','private')
@@ -437,7 +437,7 @@ select is((select count(*)::int from public.homework), 3, 'H6: ownerA sees all c
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');
 select lives_ok($$select public.revoke_enrollment('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-3333-0000-0000-000000000001')$$, 'V1: the owner can revoke an enrollment');
 select is((select display_name from public.enrollments where id = 'aaaaaaaa-3333-0000-0000-000000000001'), 'Former student', 'V1: the name is replaced');
-select ok((select parent_phone is null and parent_name is null from public.enrollments where id = 'aaaaaaaa-3333-0000-0000-000000000001'), 'V1: the parent contact is removed');
+select ok((select c.parent_phone is null and c.parent_name is null from public.get_parent_contacts('aaaaaaaa-1111-0000-0000-000000000001', array['aaaaaaaa-3333-0000-0000-000000000001']::uuid[]) c), 'V1: the parent contact is removed');
 select ok((select count(*) >= 1 from public.attendance where enrollment_id = 'aaaaaaaa-3333-0000-0000-000000000001'), 'V1: attendance remains');
 select ok((select count(*) >= 1 from public.payments where enrollment_id = 'aaaaaaaa-3333-0000-0000-000000000001'), 'V1: payments remain');
 select is(tests.run_count($$update public.enrollments set display_name = 'Back again' where id = 'aaaaaaaa-3333-0000-0000-000000000001'$$), 0, 'V: a revoked enrollment cannot be edited');
