@@ -45,19 +45,30 @@ export default async function AttendancePage({ searchParams }: {
     readPages((a, b) => supabase.from('attendance').select('enrollment_id, session_id, status').eq('class_id', classId)
       .eq('on_date', date).order('session_id').order('enrollment_id').range(a, b)),
   ]);
-  const bySession = new Map<string, Map<string, string>>();
-  for (const mark of marks) {
-    if (!bySession.has(mark.session_id)) bySession.set(mark.session_id, new Map());
-    bySession.get(mark.session_id)!.set(mark.enrollment_id, mark.status);
+  const studentBatch = new Map(students.map(s => [s.id, s.batch_id]));
+  const studentCounts = new Map<string, number>();
+  for (const student of students) {
+    if (student.batch_id) studentCounts.set(student.batch_id, (studentCounts.get(student.batch_id) ?? 0) + 1);
   }
+  const sessionBatch = new Map(sessions.map(s => [s.id, s.batch_id]));
+  const markedCounts = new Map<string, number>();
   const number = new Intl.NumberFormat(locale);
   const totals = { present: 0, absent: 0, late: 0, leave: 0, unmarked: 0 };
-  for (const session of sessions) {
-    for (const student of students.filter(s => s.batch_id === session.batch_id)) {
-      const mark = bySession.get(session.id)?.get(student.id);
-      if (mark === 'present' || mark === 'absent' || mark === 'late' || mark === 'leave') totals[mark]++;
-      else totals.unmarked++;
+  for (const session of sessions) totals.unmarked += studentCounts.get(session.batch_id) ?? 0;
+  for (const mark of marks) {
+    const batch = sessionBatch.get(mark.session_id);
+    if (!batch || studentBatch.get(mark.enrollment_id) !== batch) continue;
+    if (mark.status === 'present' || mark.status === 'absent' || mark.status === 'late' || mark.status === 'leave') {
+      totals[mark.status as 'present' | 'absent' | 'late' | 'leave']++;
+      totals.unmarked--;
+      markedCounts.set(mark.session_id, (markedCounts.get(mark.session_id) ?? 0) + 1);
     }
+  }
+  const sessionsByBatch = new Map<string, typeof sessions>();
+  for (const session of sessions) {
+    const list = sessionsByBatch.get(session.batch_id) ?? [];
+    list.push(session);
+    sessionsByBatch.set(session.batch_id, list);
   }
   const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'));
   const statusTone = { present: 'success', absent: 'danger', late: 'warning', leave: 'info', unmarked: 'neutral' } as const;
@@ -78,8 +89,8 @@ export default async function AttendancePage({ searchParams }: {
       </div>
       {!batches.length && <EmptyState icon={<Layers className="size-6" aria-hidden="true" />} message={t('noBatches')} />}
       {batches.map(batch => {
-        const members = students.filter(s => s.batch_id === batch.id);
-        const batchSessions = sessions.filter(s => s.batch_id === batch.id);
+        const memberCount = studentCounts.get(batch.id) ?? 0;
+        const batchSessions = sessionsByBatch.get(batch.id) ?? [];
         return <section key={batch.id} className="surface-card flex flex-col gap-3 p-4 sm:p-5">
           <div className="flex items-center gap-3">
             <span className="icon-tile"><Layers className="size-5" aria-hidden="true" /></span>
@@ -87,23 +98,16 @@ export default async function AttendancePage({ searchParams }: {
           </div>
           {!batchSessions.length && <Link className="focus-ring text-sm font-semibold text-brand" href={`/app/attendance/${batch.id}`}>{t('view')}</Link>}
           {batchSessions.map(session => {
-            const status = bySession.get(session.id);
-            const counts = { present: 0, absent: 0, late: 0, leave: 0, unmarked: 0 };
-            for (const student of members) {
-              const mark = status?.get(student.id);
-              if (mark === 'present' || mark === 'absent' || mark === 'late' || mark === 'leave') counts[mark]++;
-              else counts.unmarked++;
-            }
-            const marked = members.length - counts.unmarked;
+            const marked = markedCounts.get(session.id) ?? 0;
             const href = `/app/attendance/${batch.id}/${session.id}?date=${date}`;
             return <div key={session.id} className="rounded-2xl border border-line bg-field p-3 sm:p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-semibold text-ink">{session.name}</h4>
-                <StatusPill tone={marked > 0 && marked === members.length ? 'success' : 'warning'}>
-                  {marked > 0 && marked === members.length ? t('markedLabel') : t('unmarked')}
+                <StatusPill tone={marked > 0 && marked === memberCount ? 'success' : 'warning'}>
+                  {marked > 0 && marked === memberCount ? t('markedLabel') : t('unmarked')}
                 </StatusPill>
               </div>
-              <p className="mt-1 text-xs text-ink-soft">{t('marked', { marked, total: members.length })}</p>
+              <p className="mt-1 text-xs text-ink-soft">{t('marked', { marked, total: memberCount })}</p>
               <Link href={href} className="focus-ring mt-3 inline-flex items-center gap-1 rounded-lg text-sm font-semibold text-brand">
                 {t('view')} <ChevronRight className="size-4" aria-hidden="true" />
               </Link>
