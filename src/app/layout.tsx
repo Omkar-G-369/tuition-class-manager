@@ -8,6 +8,8 @@ import { parseTheme } from '@/lib/preferences/preference-schemas';
 import localFont from 'next/font/local';
 import './globals.css';
 import { ToastProvider } from '@/components/ui/ToastProvider';
+import { NavigationProgress } from '@/components/NavigationProgress';
+import { Suspense } from 'react';
 
 const geist = localFont({
   src: './fonts/geist-latin.woff2',
@@ -41,6 +43,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={locale} data-theme={theme} className={geist.variable}>
       <body>
+        <Suspense fallback={null}><NavigationProgress /></Suspense>
         <NextIntlClientProvider><ToastProvider>{children}</ToastProvider></NextIntlClientProvider>
       </body>
     </html>
