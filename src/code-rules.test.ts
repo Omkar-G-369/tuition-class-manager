@@ -8,6 +8,8 @@ const CLASS_TABLES = new Set([
   "enrollments",
   "batch_sessions",
   "attendance",
+  "subjects",
+  "timetable_slots",
 ]);
 
 function unscopedClassQueries(source: string) {
@@ -18,6 +20,58 @@ function unscopedClassQueries(source: string) {
     true,
     ts.ScriptKind.TSX,
   );
+  const initializers = new Map<string, ts.Expression>();
+  function collectInitializers(node: ts.Node) {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.initializer
+    ) {
+      initializers.set(node.name.text, node.initializer);
+    }
+    ts.forEachChild(node, collectInitializers);
+  }
+  collectInitializers(tree);
+
+  function isClassId(expression: ts.Expression, seen = new Set<string>()): boolean {
+    if (ts.isIdentifier(expression)) {
+      if (seen.has(expression.text)) return false;
+      const initializer = initializers.get(expression.text);
+      if (!initializer) return false;
+      seen.add(expression.text);
+      return isClassId(initializer, seen);
+    }
+
+    if (!ts.isPropertyAccessExpression(expression) || expression.name.text !== "id")
+      return false;
+    if (ts.isIdentifier(expression.expression)) {
+      if (expression.expression.text === "myClass") return true;
+      const initializer = initializers.get(expression.expression.text);
+      if (!initializer) return false;
+      const value = ts.isAwaitExpression(initializer)
+        ? initializer.expression
+        : initializer;
+      return (
+        ts.isCallExpression(value) &&
+        ts.isIdentifier(value.expression) &&
+        value.expression.text === "getMyClass"
+      );
+    }
+    return false;
+  }
+
+  function hasScopedInsertPayload(node: ts.Node): boolean {
+    if (
+      ts.isPropertyAssignment(node) &&
+      ((ts.isIdentifier(node.name) && node.name.text === "class_id") ||
+        (ts.isStringLiteral(node.name) && node.name.text === "class_id")) &&
+      isClassId(node.initializer)
+    ) {
+      return true;
+    }
+    return node.getChildren(tree).some(hasScopedInsertPayload);
+  }
+
   let failures = 0;
   function visit(node: ts.Node) {
     if (
@@ -40,22 +94,17 @@ function unscopedClassQueries(source: string) {
         const call = chain.parent.parent;
         if (
           chain.parent.name.text === "insert" &&
-          call.arguments[0] &&
-          ts.isObjectLiteralExpression(call.arguments[0])
+          call.arguments[0]
         ) {
-          scoped = call.arguments[0].properties.some(
-            (p) =>
-              ts.isPropertyAssignment(p) &&
-              p.name.getText(tree) === "class_id" &&
-              p.initializer.getText(tree) === "myClass.id",
-          );
+          scoped = hasScopedInsertPayload(call.arguments[0]);
         }
         if (
           chain.parent.name.text === "eq" &&
           call.arguments[0] &&
           ts.isStringLiteral(call.arguments[0]) &&
           call.arguments[0].text === "class_id" &&
-          call.arguments[1]?.getText(tree) === "myClass.id"
+          call.arguments[1] &&
+          isClassId(call.arguments[1])
         )
           scoped = true;
         chain = call;
@@ -82,6 +131,19 @@ it("detects a deliberately removed class filter", () => {
   expect(
     unscopedClassQueries(query.replace(".eq('class_id', myClass.id)", "")),
   ).toBe(1);
+});
+it("recognizes class id aliases and mapped insert payloads", () => {
+  expect(
+    unscopedClassQueries(`
+      const classId = myClass.id;
+      const cls = await getMyClass();
+      db.from('attendance').select('id').eq('class_id', classId);
+      db.from('subjects').select('id').eq('class_id', cls.id);
+      db.from('timetable_slots').insert(
+        weekdays.map((weekday) => ({ class_id: myClass.id, weekday })),
+      );
+    `),
+  ).toBe(0);
 });
 
 function files(dir: string): string[] {

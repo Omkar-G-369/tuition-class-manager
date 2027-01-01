@@ -1,4 +1,4 @@
-import { LogOut, UsersRound, Settings2, UserRound, Layers } from 'lucide-react';
+import { LogOut, UsersRound, Settings2, UserRound, Layers, BookOpen, CalendarDays } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { PreferenceSwitchers } from '@/components/PreferenceSwitchers';
 import { signOut } from '@/actions/auth-action';
@@ -20,6 +20,8 @@ export default async function MoreFeaturePage() {
   const profile = await getTranslations('Profile');
   const groups = await getTranslations('Groups');
   const parentSettings = await getTranslations('ParentSettings');
+  const subjects = await getTranslations('Subjects');
+  const timetable = await getTranslations('Timetable');
   const myClass = await getMyClass();
   const notifications = await getTranslations('Notifications');
   const pushEnv = getPushEnv();
@@ -34,6 +36,7 @@ export default async function MoreFeaturePage() {
             on: notifications('on'), off: notifications('off'), blocked: notifications('blocked'), unsupported: notifications('unsupported'), error: notifications('error') }} />}
         <SettingsLink href="/app/settings/parent-details" title={parentSettings('title')} description={parentSettings('intro')}
           icon={<Settings2 className="size-6" aria-hidden="true" />} />
+        <SettingsLink href="/app/timetable" title={timetable(myClass?.role === 'teacher' ? 'myTitle' : 'title')} icon={<CalendarDays className="size-6" aria-hidden="true" />} />
         {myClass?.role === 'owner' && (
           <section className="flex flex-col gap-3">
             <h2 className="type-section text-ink">{team('title')}</h2>
@@ -42,6 +45,7 @@ export default async function MoreFeaturePage() {
               icon={<UsersRound className="size-6" aria-hidden="true" />} />
             <SettingsLink grouped href="/app/groups" title={groups('title')} description={groups('intro')}
               icon={<Layers className="size-6" aria-hidden="true" />} />
+            <SettingsLink grouped href="/app/subjects" title={subjects('title')} icon={<BookOpen className="size-6" aria-hidden="true" />} />
             </div>
           </section>
         )}
