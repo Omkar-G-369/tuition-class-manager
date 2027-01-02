@@ -4,7 +4,7 @@ import { CalendarCheck, ChevronRight, Layers, UsersRound } from 'lucide-react';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
 import { parseAttendanceDate, todayIST } from '@/lib/attendance/attendance-schemas';
-import { AttendanceCalendar } from '@/components/AttendanceCalendar';
+import { AttendanceCalendar } from '@/components/attendance/AttendanceCalendar';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { EmptyState } from '@/components/ui/EmptyState';

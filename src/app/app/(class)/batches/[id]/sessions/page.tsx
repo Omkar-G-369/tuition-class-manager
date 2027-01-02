@@ -6,7 +6,7 @@ import { parseUuid } from '@/lib/shared/ids';
 import { parseSessionError, parseSessionSaved } from '@/lib/sessions/session-schemas';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { SessionForm } from '@/components/SessionForm';
+import { SessionForm } from '@/components/batches/SessionForm';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { FieldError } from '@/components/ui/FieldError';
 import { Banner } from '@/components/ui/Banner';

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>Offline | ClassPro</title>
+  <link rel="stylesheet" href="/offline/offline.css">
+  <script src="/offline/offline.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><img src="/icons/icon-192.png" alt="" width="40" height="40"><span>ClassPro</span></div>
+    <section class="card" aria-labelledby="title">
+      <div class="art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="symbol"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17c10-9 28-9 38 0M12 24c7-6 17-7 25-2M19 31c3-2 6-3 10-2M24 38h.01M8 7l32 34"/></svg></div>
+      </div>
+      <div class="content">
+        <span class="badge"><span class="dot"></span> Connection lost</span>
+        <h1 id="title">You're offline</h1>
+        <p>ClassPro couldn't connect. Check your internet connection and try again to get back to your class.</p>
+        <a class="retry" id="retry" href="/app">Try again <span aria-hidden="true">↗</span></a>
+        <p class="translation" lang="mr">तुम्ही ऑफलाइन आहात. इंटरनेट तपासून पुन्हा प्रयत्न करा.</p>
+        <p class="translation" lang="hi">आप ऑफ़लाइन हैं। इंटरनेट जाँचें और फिर कोशिश करें।</p>
+      </div>
+    </section>
+    <p class="footer">ClassPro · Class management</p>
+  </main>
+</body>
+</html>

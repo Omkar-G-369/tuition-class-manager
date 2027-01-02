@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/auth"
 import { getMyClass } from "@/lib/classes/classes";
 import { countTeachers, loadTeam } from "@/lib/team/list-team";
 import { clampPage, pageHref, parsePage, totalPages, PAGE_SIZE } from '@/lib/shared/pagination';
-import { Pagination } from '@/components/Pagination';
+import { Pagination } from '@/components/shared/Pagination';
 import { parseTeamError } from '@/lib/team/invite-revoke';
 import { revokeInvite } from '@/actions/team-actions';
 import { SettingsLink } from '@/components/ui/SettingsLink';
@@ -12,7 +12,7 @@ import { FieldError } from '@/components/ui/FieldError';
 import { BookOpen } from 'lucide-react';
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
-import { TeamView } from '@/components/TeamView';
+import { TeamView } from '@/components/team/TeamView';
 import { getLocale } from 'next-intl/server';
 
 

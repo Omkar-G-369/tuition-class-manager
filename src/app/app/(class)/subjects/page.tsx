@@ -8,7 +8,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { Button } from '@/components/ui/Button';
 import { FieldError } from '@/components/ui/FieldError';
 import { Banner } from '@/components/ui/Banner';
-import { SubjectArchiveForm } from '@/components/SubjectArchiveForm';
+import { SubjectArchiveForm } from '@/components/subjects/SubjectArchiveForm';
 
 export default async function SubjectsPage({ searchParams }: { searchParams: Promise<{ error?: string | string[]; saved?: string | string[] }> }) {
   const { supabase, myClass } = await requireOwnerClass();

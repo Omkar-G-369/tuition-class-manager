@@ -8,7 +8,7 @@ import { parseTheme } from "@/lib/preferences/preference-schemas";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import { NavigationProgress } from "@/components/NavigationProgress";
+import { NavigationProgress } from "@/components/layout/NavigationProgress";
 import { Suspense } from "react";
 
 const geist = localFont({

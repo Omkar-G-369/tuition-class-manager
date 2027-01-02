@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { GoogleSignInButton } from '@/components/GoogleSignInButton';
-import { PreferenceSwitchers } from '@/components/PreferenceSwitchers';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
+import { PreferenceSwitchers } from '@/components/settings/PreferenceSwitchers';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Card } from '@/components/ui/Card';
 import { FieldError } from '@/components/ui/FieldError';

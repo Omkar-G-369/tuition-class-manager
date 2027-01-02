@@ -480,5 +480,12 @@
       "invalid_input": "Some details were not accepted. Please check them.",
       "unknown": "Something went wrong. Please try again."
     }
+  },
+  "AttendanceHistory": {
+    "percentLabel": "Attendance this month",
+    "percentHelp": "Present and late count as attended. Leave is not counted.",
+    "none": "No attendance was marked for this student in this month.",
+    "truncated": "Only the newest records are shown.",
+    "otherSession": "Other session"
   }
 }

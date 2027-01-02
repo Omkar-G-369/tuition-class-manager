@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/layout/AppHeader";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { Button } from "@/components/ui/Button";
 import { updateSlot, deleteSlot } from "@/actions/timetable-actions";
-import { TimetableDeleteConfirm } from "@/components/TimetableDeleteConfirm";
+import { TimetableDeleteConfirm } from "@/components/timetable/TimetableDeleteConfirm";
 
 export default async function EditSlot({
   params,

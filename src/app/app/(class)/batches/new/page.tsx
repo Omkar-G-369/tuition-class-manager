@@ -1,7 +1,7 @@
 import { AppHeader } from '@/components/layout/AppHeader';
 
 import { createBatch } from "@/actions/batch-actions";
-import { BatchForm } from "@/components/BatchForm";
+import { BatchForm } from "@/components/batches/BatchForm";
 import { parseBatchFormError } from "@/lib/classes/batch-schemas";
 import { getMyClass } from "@/lib/classes/classes"
 import { getTranslations } from "next-intl/server";

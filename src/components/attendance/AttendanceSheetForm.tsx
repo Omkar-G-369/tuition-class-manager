@@ -5,7 +5,7 @@ import { CheckCheck, Save } from 'lucide-react';
 import { useFormStatus } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
-import { AttendanceStudentCard, attendanceStatuses, type AttendanceStatus } from '@/components/AttendanceStudentCard';
+import { AttendanceStudentCard, attendanceStatuses, type AttendanceStatus } from '@/components/attendance/AttendanceStudentCard';
 
 const tones: Record<AttendanceStatus | 'unmarked', string> = {
   present: 'text-success', absent: 'text-danger', late: 'text-warning', leave: 'text-info', unmarked: 'text-ink-soft',

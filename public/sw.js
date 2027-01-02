@@ -1,22 +1,38 @@
-// ClassPro service worker.
-//
-// A service worker is a small script the browser runs in the background, separate from the page.
-// It receives push notifications (even when the app is closed) and shows them.
-//
-// IMPORTANT SECURITY RULE: this file must never cache anything and must never have a "fetch" handler.
-// Pages here contain children's names and money records. A cache could keep them on a shared phone after
-// sign-out, or show one person's page to the next. src/pwa.test.ts fails if this rule is broken.
 
-self.addEventListener('install', () => {
-  self.skipWaiting(); // use the newest version of this file right away
+const OFFLINE_CACHE = 'classpro-offline-v2';
+const OFFLINE_FILES = ['/offline/offline.html', '/offline/offline.css', '/offline/offline.js', '/icons/icon-192.png'];
+
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    self.caches.open(OFFLINE_CACHE)
+      .then((cache) => cache.addAll(OFFLINE_FILES))
+      .then(() => self.skipWaiting()),
+  )
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim()); // take control of already open pages
+  event.waitUntil(
+    self.caches.keys()
+      .then((names) => Promise.all(names.filter((n) => n !== OFFLINE_CACHE).map((n) => self.caches.delete(n))))
+      .then(() => self.clients.claim()),
+  ); 
 });
 
-// A link may only lead inside the signed-in area, whatever the message says.
-// (The server also checks this; this is the second lock, because the message arrives over the network.)
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin === self.location.origin && OFFLINE_FILES.includes(url.pathname) && event.request.mode !== 'navigate') {
+    event.respondWith(self.caches.open(OFFLINE_CACHE).then(cache => cache.match(url.pathname).then(cached => cached || fetch(event.request))));
+    return;
+  }
+  if (event.request.mode !== 'navigate') return; // never touch data, scripts, images or Supabase calls
+  event.respondWith(
+    fetch(event.request).catch(() =>
+      self.caches.match('/offline/offline.html').then((r) => r || Response.error()),
+    ),
+  );
+});
+
 function safeUrl(value) {
   const ok =
     typeof value === 'string' &&

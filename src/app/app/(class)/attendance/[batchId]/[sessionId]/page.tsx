@@ -21,11 +21,11 @@ import {
 } from "@/lib/shared/pagination";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageContainer } from "@/components/ui/PageContainer";
-import { GroupChips } from "@/components/GroupChips";
-import { Pagination } from "@/components/Pagination";
+import { GroupChips } from "@/components/groups/GroupChips";
+import { Pagination } from "@/components/shared/Pagination";
 import { saveAttendance } from "@/actions/attendance-actions";
-import { AttendanceSheetForm } from "@/components/AttendanceSheetForm";
-import { AttendanceCalendar } from "@/components/AttendanceCalendar";
+import { AttendanceSheetForm } from "@/components/attendance/AttendanceSheetForm";
+import { AttendanceCalendar } from "@/components/attendance/AttendanceCalendar";
 import { parseSessionSaved } from "@/lib/sessions/session-schemas";
 import { CalendarCheck, Info, UsersRound } from "lucide-react";
 import { FieldError } from "@/components/ui/FieldError";

@@ -3,7 +3,7 @@ import { requireProfile } from '@/lib/profile/require-profile';
 import { getMyClass } from '@/lib/classes/classes';
 import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import { BottomTabs } from '@/components/BottomTabs';
+import { BottomTabs } from '@/components/layout/BottomTabs';
 import { House, CalendarCheck, Wallet, BookOpen, Ellipsis } from 'lucide-react';
 
 export default async function ClassLayout({ children }: { children: ReactNode }) {

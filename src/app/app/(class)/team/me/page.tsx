@@ -1,4 +1,4 @@
-import { TeacherAssignments } from '@/components/TeacherAssignments';
+import { TeacherAssignments } from '@/components/team/TeacherAssignments';
 export default async function MyTeachingPage({ searchParams }: {
   searchParams: Promise<{ error?: string | string[]; saved?: string | string[] }>;
 }) {

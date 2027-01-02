@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { updateStudent } from '@/actions/student-edit-actions';
 import { AppHeader } from '@/components/layout/AppHeader';
-import { StudentForm, type StudentFormLabels } from '@/components/StudentForm';
+import { StudentForm, type StudentFormLabels } from '@/components/students/StudentForm';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';

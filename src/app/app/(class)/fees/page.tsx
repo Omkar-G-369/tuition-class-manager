@@ -1,4 +1,4 @@
-import { SectionPlaceholder } from "@/components/SectionPlaceholder";
+import { SectionPlaceholder } from "@/components/layout/SectionPlaceholder";
 import { getTranslations } from "next-intl/server";
 
 export default async function FeesPage() {

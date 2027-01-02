@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { ProfileForm } from '@/components/ProfileForm';
+import { ProfileForm } from '@/components/settings/ProfileForm';
 import { requireUser } from '@/lib/auth/auth';
 import { saveProfile } from '@/actions/profile-actions';
 import { Avatar } from '@/components/ui/Avatar';

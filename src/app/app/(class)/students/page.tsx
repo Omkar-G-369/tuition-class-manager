@@ -1,5 +1,5 @@
 import { AppHeader } from '@/components/layout/AppHeader';
-import { Pagination } from '@/components/Pagination';
+import { Pagination } from '@/components/shared/Pagination';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -7,7 +7,7 @@ import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
 import { clampPage, pageRange, parsePage, totalPages } from '@/lib/shared/pagination';
 import { groupHref, parseGroupFilter } from '@/lib/groups/group-filter';
-import { GroupChips } from '@/components/GroupChips';
+import { GroupChips } from '@/components/groups/GroupChips';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';

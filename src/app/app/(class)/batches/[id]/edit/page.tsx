@@ -1,5 +1,5 @@
 import { updateBatches } from '@/actions/batch-actions'
-import { BatchForm } from '@/components/BatchForm'
+import { BatchForm } from '@/components/batches/BatchForm'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { requireUser } from '@/lib/auth/auth'
 import { parseBatchFormError } from '@/lib/classes/batch-schemas'

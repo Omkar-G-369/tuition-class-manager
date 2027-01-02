@@ -1,5 +1,5 @@
 import { createTeacherInvite } from "@/actions/team-actions";
-import { InviteForm } from "@/components/InviteForm";
+import { InviteForm } from "@/components/team/InviteForm";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { requireUser } from "@/lib/auth/auth";

@@ -13,7 +13,7 @@ import { FieldError } from '@/components/ui/FieldError';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { clampPage, pageHref, pageRange, parsePage, totalPages } from '@/lib/shared/pagination';
 import { redirect } from 'next/navigation';
-import { Pagination } from '@/components/Pagination';
+import { Pagination } from '@/components/shared/Pagination';
 import Link from 'next/link';
 import { PageIntro } from '@/components/ui/PageIntro';
 

@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { Avatar } from "@/components/ui/Avatar";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { GroupChips } from "@/components/GroupChips";
+import { GroupChips } from "@/components/groups/GroupChips";
 import { Banner } from "@/components/ui/Banner";
 import { FieldError } from "@/components/ui/FieldError";
 import { requireUser } from "@/lib/auth/auth";

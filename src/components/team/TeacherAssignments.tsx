@@ -10,7 +10,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { FieldError } from '@/components/ui/FieldError';
 import { Banner } from '@/components/ui/Banner';
-import { TeacherProfileTabs } from '@/components/TeacherProfileTabs';
+import { TeacherProfileTabs } from '@/components/team/TeacherProfileTabs';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
 import { parseUuid } from '@/lib/shared/ids';

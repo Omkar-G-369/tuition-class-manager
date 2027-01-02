@@ -1,6 +1,6 @@
 import { createStudent } from '@/actions/student-actions';
 import { AppHeader } from '@/components/layout/AppHeader';
-import { StudentForm, type StudentFormLabels } from '@/components/StudentForm';
+import { StudentForm, type StudentFormLabels } from '@/components/students/StudentForm';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { requireUser } from '@/lib/auth/auth'
 import { getMyClass } from '@/lib/classes/classes';
