@@ -118,36 +118,36 @@ select tests.login('bbbbbbbb-0000-0000-0000-00000000000b');
 select public.save_push_subscription(tests.ep(204), tests.k(), tests.a());
 
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');
-select is((select count(*)::int from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')), 2, 'T1: a teacher gets the 2 devices of their class owner');
-select ok((select bool_and(endpoint in (tests.ep(201), tests.ep(202))) from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')), 'T1a: and only the owner''s devices');
-select throws_ok($$select * from public.push_targets_owners('bbbbbbbb-1111-0000-0000-000000000001')$$, '42501', null, 'T2: a teacher cannot ask for another class''s owners');
+select is((select count(*)::int from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')), 2, 'T1: a teacher gets the 2 devices of their class owner');
+select ok((select bool_and(endpoint in (tests.ep(201), tests.ep(202))) from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')), 'T1a: and only the owner''s devices');
+select throws_ok($$select * from public.push_targets_owners('bbbbbbbb-1111-0000-0000-000000000001', 'attendance_saved')$$, '42501', null, 'T2: a teacher cannot ask for another class''s owners');
 
 select tests.login('aaaaaaaa-0000-0000-0000-00000000000a');
-select is((select count(*)::int from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')), 0, 'T3: the owner does not get their own devices');
+select is((select count(*)::int from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')), 0, 'T3: the owner does not get their own devices');
 select tests.login('cccccccc-0000-0000-0000-000000000001');
-select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')$$, '42501', null, 'T4: a stranger is refused');
+select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')$$, '42501', null, 'T4: a stranger is refused');
 select tests.anon();
-select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')$$, '42501', null, 'T5: anon is refused');
+select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')$$, '42501', null, 'T5: anon is refused');
 
 -- push_targets_user
 select tests.login('aaaaaaaa-0000-0000-0000-00000000000a');
-select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001')), 1, 'U1: the owner gets one teacher''s device');
-select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000001')), 0, 'U2: a person who is not a member gives nothing (even if they have devices)');
-select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-00000000000b')), 0, 'U3: the owner of another class gives nothing');
+select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'assigned_to_you')), 1, 'U1: the owner gets one teacher''s device');
+select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000001', 'assigned_to_you')), 0, 'U2: a person who is not a member gives nothing (even if they have devices)');
+select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'bbbbbbbb-0000-0000-0000-00000000000b', 'assigned_to_you')), 0, 'U3: the owner of another class gives nothing');
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');
-select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002')$$, '42501', null, 'U4: a teacher cannot list another teacher''s devices');
+select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000002', 'assigned_to_you')$$, '42501', null, 'U4: a teacher cannot list another teacher''s devices');
 select tests.login('bbbbbbbb-0000-0000-0000-00000000000b');
-select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001')$$, '42501', null, 'U5: the owner of another class is refused');
-select is((select count(*)::int from public.push_targets_user('bbbbbbbb-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001')), 0, 'U6: naming their own class with A''s teacher gives nothing');
+select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'assigned_to_you')$$, '42501', null, 'U5: the owner of another class is refused');
+select is((select count(*)::int from public.push_targets_user('bbbbbbbb-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'assigned_to_you')), 0, 'U6: naming their own class with A''s teacher gives nothing');
 select tests.anon();
-select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001')$$, '42501', null, 'U7: anon is refused');
+select throws_ok($$select * from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'assigned_to_you')$$, '42501', null, 'U7: anon is refused');
 
 -- a removed teacher: no longer reachable, and no longer able to read owner devices
 select tests.login('aaaaaaaa-0000-0000-0000-00000000000a');
 select public.remove_teacher('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001');
-select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001')), 0, 'U8: a removed teacher can no longer be notified');
+select is((select count(*)::int from public.push_targets_user('aaaaaaaa-1111-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'assigned_to_you')), 0, 'U8: a removed teacher can no longer be notified');
 select tests.login('aaaaaaaa-0000-0000-0000-000000000001');
-select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001')$$, '42501', null, 'U9: a removed teacher can no longer find the owner''s devices');
+select throws_ok($$select * from public.push_targets_owners('aaaaaaaa-1111-0000-0000-000000000001', 'attendance_saved')$$, '42501', null, 'U9: a removed teacher can no longer find the owner''s devices');
 
 -- ---------------------------------------------------------------------------------------------
 -- M: privileges
@@ -158,8 +158,8 @@ select ok(not has_column_privilege('authenticated', 'public.push_subscriptions',
 select ok(not has_column_privilege('authenticated', 'public.push_subscriptions', 'auth_secret', 'select'), 'M3: ...nor auth_secret');
 select ok(has_column_privilege('authenticated', 'public.push_subscriptions', 'created_at', 'select'), 'M4: ...but can select created_at');
 select ok(not has_table_privilege('authenticated', 'public.push_subscriptions', 'insert'), 'M5: no direct insert');
-select ok(not has_function_privilege('anon', 'public.push_targets_owners(uuid)', 'execute'), 'M6: anon cannot run push_targets_owners');
-select ok(not has_function_privilege('anon', 'public.push_targets_user(uuid,uuid)', 'execute'), 'M7: anon cannot run push_targets_user');
+select ok(not has_function_privilege('anon', 'public.push_targets_owners(uuid,text)', 'execute'), 'M6: anon cannot run push_targets_owners');
+select ok(not has_function_privilege('anon', 'public.push_targets_user(uuid,uuid,text)', 'execute'), 'M7: anon cannot run push_targets_user');
 select ok(not has_function_privilege('anon', 'public.save_push_subscription(text,text,text)', 'execute'), 'M8: anon cannot run save');
 
 select * from finish();

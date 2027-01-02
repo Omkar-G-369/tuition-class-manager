@@ -42,3 +42,16 @@ export async function archiveGroup(formData: FormData) {
   if (!data?.length) fail('not_allowed');
   redirect('/app/groups');
 }
+
+export async function assignStudentsToGroup(formData: FormData) {
+  const { supabase, myClass } = await requireOwnerClass();
+  const groupId = parseGroupId(formData.get('groupId'));
+  const batchId = parseGroupId(formData.get('batchId'));
+  const studentIds = [...new Set(formData.getAll('studentId').filter((id): id is string => typeof id === 'string'))];
+  if (!groupId || !batchId || !studentIds.length || studentIds.length > 100 || studentIds.some(id => !parseGroupId(id))) fail('not_allowed');
+  const { data, error } = await supabase.from('enrollments').update({ group_id: groupId })
+    .eq('class_id', myClass.id).eq('batch_id', batchId).eq('status', 'active').in('id', studentIds).select('id');
+  if (error) fail(groupDbErrorCode(error));
+  if (data?.length !== studentIds.length) fail('not_allowed');
+  redirect('/app/groups');
+}

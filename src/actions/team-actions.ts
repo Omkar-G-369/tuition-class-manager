@@ -8,6 +8,8 @@ import { InviteFormState } from "@/lib/team/invite-form-state";
 import { inviteClaimErrorCode, inviteCreateErrorCode, parseClaimResult, parseCreateInviteResult } from "@/lib/team/invite-rpc";
 import { inviteLink, parseInviteEmail, parseInviteToken } from "@/lib/team/invite-schemas";
 import { cookies } from "next/headers";
+import { after } from "next/server";
+import { notifyOwnersTeacherJoined, notifyTeacherAssigned } from "@/lib/push/notify";
 import { redirect } from "next/navigation";
 import { parseUuid } from '@/lib/shared/ids';
 import { revokeInviteErrorCode } from '@/lib/team/invite-revoke';
@@ -63,6 +65,10 @@ export async function setTeacherBatches(formData: FormData) {
     if (toRemove.length) {
       const { error } = await supabase.from('batch_assignments').delete().eq('class_id', myClass.id).eq('user_id', target).in('batch_id', toRemove);
       if (error) redirect(`${back}?error=unknown`);
+    }
+    // a teacher is told only about changes to THEIR batches, and only when something was really added
+    if (toAdd.length && target !== user.id) {
+      after(() => notifyTeacherAssigned({ supabase, classId: myClass.id, teacherId: target, kind: 'batches' }));
     }
     redirect(`${back}?saved=1`);
 }
@@ -124,8 +130,11 @@ export async function acceptInvite() {
         redirect('/join/accept?error=unknown');
     }
 
-    if(!parseClaimResult(data)) redirect('/join/accept?error=unknown');
+    const joinedClass = parseClaimResult(data);
+    if(!joinedClass) redirect('/join/accept?error=unknown');
 
     jar.set(INVITE_COOKIE, '', { ...inviteCookieOptions, maxAge: 0 });
+    // tell the owners (only those who asked for it); never slows or breaks the join
+    after(() => notifyOwnersTeacherJoined({ supabase, classId: joinedClass }));
     redirect('/app');
 }

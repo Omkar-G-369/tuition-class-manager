@@ -2,6 +2,8 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
+import { notifyTeacherAssigned } from '@/lib/push/notify';
 import { requireOwnerClass } from '@/lib/auth/authorized-class';
 import { parseBatchId, parseSlotForm, parseSlotId, parseWeekday, timetableDbError } from '@/lib/timetable/timetable-schemas';
 
@@ -48,6 +50,8 @@ export async function createSlot(formData: FormData) {
     .select('id');
   if (error) back(batch, timetableDbError(error));
   if (data?.length !== parsed.weekdays.length) back(batch, 'not_allowed');
+  const newTeacher = parsed.teacherId;
+  if (newTeacher) after(() => notifyTeacherAssigned({ supabase, classId: myClass.id, teacherId: newTeacher, kind: 'timetable' }));
   revalidatePath('/app/timetable');
   redirect(`/app/timetable/${batch}?saved=1`);
 }
@@ -86,6 +90,8 @@ export async function updateSlot(formData: FormData) {
     .select('id');
   if (error) back(batch, timetableDbError(error));
   if (data?.length !== 1) back(batch, 'not_allowed'); // zero rows = not yours / not found (no error is raised)
+  const newTeacher = parsed.teacherId;
+  if (newTeacher) after(() => notifyTeacherAssigned({ supabase, classId: myClass.id, teacherId: newTeacher, kind: 'timetable' }));
   revalidatePath('/app/timetable');
   redirect(`/app/timetable/${batch}?saved=1`);
 }
@@ -102,9 +108,11 @@ export async function deleteSlot(formData: FormData) {
     .eq('class_id', myClass.id)
     .eq('batch_id', batch)
     .eq('id', id)
-    .select('id');
+    .select('id, teacher_id');
   if (error) back(batch, timetableDbError(error));
   if (data?.length !== 1) back(batch, 'not_allowed');
+  const removedTeacher = typeof data[0]?.teacher_id === 'string' ? data[0].teacher_id : null;
+  if (removedTeacher) after(() => notifyTeacherAssigned({ supabase, classId: myClass.id, teacherId: removedTeacher, kind: 'timetable' }));
   revalidatePath('/app/timetable');
   redirect(`/app/timetable/${batch}?saved=1`);
 }

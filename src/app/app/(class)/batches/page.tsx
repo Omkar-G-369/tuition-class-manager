@@ -90,7 +90,7 @@ export default async function BatchesPage({ searchParams }: Props) {
           action={isOwner && <Button href="/app/batches/new"><Plus className="size-5" strokeWidth={2} aria-hidden="true" />{t('add')}</Button>} />
         {error && <FieldError id="batch-error" message={t(`errors.${error.kind === 'general' ? error.code : 'unknown'}`)} />}
         {active.length === 0 ? (
-          <EmptyState icon={<Layers className="size-6" strokeWidth={2} aria-hidden="true" />} title={t('title')} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} />
+          <EmptyState icon={<Layers className="size-6" strokeWidth={2} aria-hidden="true" />} title={t('title')} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} action={isOwner && <Button href="/app/batches/new"><Plus className="size-5" aria-hidden="true" />{t('add')}</Button>} />
         ) : <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{active.map(row)}</div>}
         {archived.length > 0 && (
           <section className="flex flex-col gap-3">

@@ -70,7 +70,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             <h2 className="type-section text-ink">{s('title')}</h2>
             <span className="rounded-full border border-line bg-surface px-3 py-1 text-sm font-semibold text-ink-soft">{students?.length ?? 0}</span>
           </div>
-          {!students?.length ? <EmptyState icon={<UserRound className="size-6" aria-hidden="true" />} message={myClass.role === 'owner' ? s('emptyOwner') : s('emptyTeacher')} /> : (
+          {!students?.length ? <EmptyState icon={<UserRound className="size-6" aria-hidden="true" />} message={myClass.role === 'owner' ? s('emptyOwner') : s('emptyTeacher')} action={myClass.role === 'owner' && <Button href={`/app/students/new?batchId=${id}`}>{s('add')}</Button>} /> : (
             <ul className="flex flex-col gap-2">
               {students.map(student => (
                 <li key={student.id}>

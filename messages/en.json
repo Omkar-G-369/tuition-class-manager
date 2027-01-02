@@ -87,18 +87,28 @@
   },
   "Notifications": {
     "title": "Notifications",
-    "help": "Get a message on this device when attendance is saved by a teacher.",
+    "help": "Get a message on this device about things you care about. Choose them below.",
     "enable": "Turn on",
     "disable": "Turn off",
     "on": "Notifications are on",
     "off": "Notifications are off",
     "blocked": "Notifications are blocked for this site. Allow them in your browser settings, then come back.",
     "unsupported": "This browser cannot show notifications. On iPhone, add ClassPro to the Home Screen first and open it from there.",
-    "error": "Could not change notifications. Please try again."
+    "error": "Could not change notifications. Please try again.",
+    "prefsTitle": "Tell me about",
+    "prefAttendance": "Attendance saved by a teacher",
+    "prefJoined": "A teacher joined my class",
+    "prefAssigned": "My batches or timetable changed",
+    "prefsError": "Could not save your choice. Please try again."
   },
   "Push": {
     "attendanceTitle": "Attendance saved",
-    "attendanceBody": "{batch}: {absent} absent"
+    "attendanceBody": "{batch}: {absent} absent",
+    "teacherJoinedTitle": "New teacher",
+    "teacherJoinedBody": "A teacher joined your class.",
+    "assignedTitle": "Your classes changed",
+    "assignedBatchesBody": "Your batches were updated.",
+    "assignedTimetableBody": "Your timetable was updated."
   },
   "ParentSettings": {
     "hidden": "Hidden",

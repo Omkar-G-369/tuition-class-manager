@@ -4,12 +4,15 @@ import { useEffect, useState } from 'react';
 import { Bell, BellOff } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Banner } from '@/components/ui/Banner';
+import { Checkbox } from '@/components/ui/Checkbox';
+import type { PushPrefs } from '@/lib/push/push-prefs';
 import type { PushActionResult } from '@/lib/push/push-action-result';
 
 type Status = 'checking' | 'unsupported' | 'blocked' | 'off' | 'on' | 'busy';
 type Labels = {
   title: string; help: string; enable: string; disable: string; on: string; off: string;
   blocked: string; unsupported: string; error: string;
+  prefsTitle: string; prefAttendance: string; prefJoined: string; prefAssigned: string; prefsError: string;
 };
 
 // The browser wants the public key as bytes, but we have it as base64url text.
@@ -35,12 +38,38 @@ function sameKey(existing: ArrayBuffer | null | undefined, wanted: Uint8Array): 
   return a.length === wanted.length && a.every((v, i) => v === wanted[i]);
 }
 
-export function NotificationToggle({ vapidPublicKey, save, remove, labels }: {
+export function NotificationToggle({ vapidPublicKey, save, remove, savePrefs, role, initialPrefs, labels }: {
   vapidPublicKey: string;
   save: (subscription: unknown) => Promise<PushActionResult>;
   remove: (endpoint: unknown) => Promise<PushActionResult>;
+  savePrefs: (prefs: unknown) => Promise<PushActionResult>;
+  role: 'owner' | 'teacher'; // only decides which choices are SHOWN; the database decides who may receive what
+  initialPrefs: PushPrefs;
   labels: Labels;
 }) {
+  const [prefs, setPrefs] = useState<PushPrefs>(initialPrefs);
+  const [prefsBusy, setPrefsBusy] = useState(false);
+  const [prefsFailed, setPrefsFailed] = useState(false);
+
+  // One tap = one save. All three values are always sent, so a choice that is hidden for this role keeps its value.
+  async function changePref(key: keyof PushPrefs, value: boolean) {
+    if (prefsBusy) return;
+    const before = prefs;
+    const next = { ...prefs, [key]: value };
+    setPrefs(next);
+    setPrefsBusy(true);
+    setPrefsFailed(false);
+    try {
+      const result = await savePrefs(next);
+      if (!result.ok) throw new Error('prefs');
+    } catch {
+      setPrefs(before); // show the truth: the server did not save it
+      setPrefsFailed(true);
+    } finally {
+      setPrefsBusy(false);
+    }
+  }
+
   const [status, setStatus] = useState<Status>('checking');
   const [failed, setFailed] = useState(false);
 
@@ -123,6 +152,28 @@ export function NotificationToggle({ vapidPublicKey, save, remove, labels }: {
             ? <Button variant="outline" size="sm" onClick={disable}>{labels.disable}</Button>
             : <Button size="sm" onClick={enable} loading={status === 'busy' || status === 'checking'}>{labels.enable}</Button>}
         </div>
+      )}
+      {status === 'on' && (
+        <fieldset className="flex flex-col gap-3 border-t border-line pt-4" disabled={prefsBusy}>
+          <legend className="mb-1 text-sm font-medium text-ink">{labels.prefsTitle}</legend>
+          {role === 'owner' && (<>
+            <label className="flex items-center gap-3 text-sm text-ink">
+              <Checkbox checked={prefs.attendance} onChange={(e) => changePref('attendance', e.target.checked)} />
+              {labels.prefAttendance}
+            </label>
+            <label className="flex items-center gap-3 text-sm text-ink">
+              <Checkbox checked={prefs.joined} onChange={(e) => changePref('joined', e.target.checked)} />
+              {labels.prefJoined}
+            </label>
+          </>)}
+          {role === 'teacher' && (
+            <label className="flex items-center gap-3 text-sm text-ink">
+              <Checkbox checked={prefs.assigned} onChange={(e) => changePref('assigned', e.target.checked)} />
+              {labels.prefAssigned}
+            </label>
+          )}
+          {prefsFailed && <Banner tone="danger" title={labels.prefsError}>{''}</Banner>}
+        </fieldset>
       )}
     </section>
   );

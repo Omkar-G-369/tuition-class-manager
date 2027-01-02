@@ -65,7 +65,7 @@ export default async function StudentPage({ searchParams }: Props) {
 
         <GroupChips groups={(groups.data ?? []).filter(g => !g.archived_at)} filter={filter} path="/app/students" />
         {rows.length === 0 ? (
-          <EmptyState icon={<UsersRound className="size-6" aria-hidden="true" />} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} />
+          <EmptyState icon={<UsersRound className="size-6" aria-hidden="true" />} message={isOwner ? t('emptyOwner') : t('emptyTeacher')} action={isOwner && <Button href="/app/students/new"><Plus className="size-5" aria-hidden="true" />{t('add')}</Button>} />
         ) : (
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {rows.map(s => (

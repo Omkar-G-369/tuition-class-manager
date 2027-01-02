@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { CalendarDays, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronRight, Plus } from 'lucide-react';
 import { requireUser } from '@/lib/auth/auth';
 import { getMyClass } from '@/lib/classes/classes';
 import { istNow, groupByWeekday, weekdayName, formatSlotRange, isInProgress, type SlotView } from '@/lib/timetable/timetable-view';
@@ -22,7 +22,7 @@ export default async function TimetableHome() {
     const { data, error } = await supabase.from('batches').select('id,name').eq('class_id', myClass.id).is('archived_at', null).order('name');
     if (error) throw new Error('Could not load batches');
     return <><AppHeader title={t('title')} /><PageContainer width="wide" className="page-enter gap-4">
-      {!data?.length && <EmptyState icon={<CalendarDays className="size-6" aria-hidden="true" />} message={t('noBatches')} />}
+      {!data?.length && <EmptyState icon={<CalendarDays className="size-6" aria-hidden="true" />} message={t('noBatches')} action={<Button href="/app/batches/new"><Plus className="size-5" aria-hidden="true" />{(await getTranslations('Batches'))('add')}</Button>} />}
       <ul className="grid gap-3 sm:grid-cols-2">{data?.map((batch, i) => <li key={batch.id} className={i < 8 ? `motion-safe:animate-card-in motion-safe:[animation-delay:${i * 35}ms]` : undefined}>
         <Link className="interactive-card focus-ring flex min-h-16 items-center gap-3 p-4" href={`/app/timetable/${batch.id}`}><span className="icon-tile"><CalendarDays className="size-5" aria-hidden="true" /></span><span className="flex-1 font-semibold text-ink">{batch.name}</span><ChevronRight className="size-5 text-ink-soft" aria-hidden="true" /></Link>
       </li>)}</ul></PageContainer></>;

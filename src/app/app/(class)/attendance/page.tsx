@@ -9,6 +9,8 @@ import { AppHeader } from '@/components/layout/AppHeader';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatusPill } from '@/components/ui/StatusPill';
+import { Button } from '@/components/ui/Button';
+import { Plus } from 'lucide-react';
 
 // Supabase limits each response. Read all pages in a stable order.
 async function readPages<T>(fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
@@ -27,6 +29,7 @@ export default async function AttendancePage({ searchParams }: {
   const { supabase } = await requireUser();
   const myClass = await getMyClass();
   const t = await getTranslations('AttendanceSheet');
+  const batchText = await getTranslations('Batches');
   const tabs = await getTranslations('Tabs');
   const locale = await getLocale();
   if (!myClass) return null;
@@ -87,7 +90,7 @@ export default async function AttendancePage({ searchParams }: {
         {(Object.keys(totals) as (keyof typeof totals)[]).map(key =>
           <StatusPill key={key} tone={statusTone[key]}>{t(key)} · {number.format(totals[key])}</StatusPill>)}
       </div>
-      {!batches.length && <EmptyState icon={<Layers className="size-6" aria-hidden="true" />} message={t('noBatches')} />}
+      {!batches.length && <EmptyState icon={<Layers className="size-6" aria-hidden="true" />} message={t('noBatches')} action={myClass.role === 'owner' && <Button href="/app/batches/new"><Plus className="size-5" aria-hidden="true" />{batchText('add')}</Button>} />}
       {batches.map(batch => {
         const memberCount = studentCounts.get(batch.id) ?? 0;
         const batchSessions = sessionsByBatch.get(batch.id) ?? [];

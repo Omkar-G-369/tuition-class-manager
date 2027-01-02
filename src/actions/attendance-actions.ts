@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { parseUuid } from "@/lib/shared/ids";
 import {
   parseAttendanceDate,
@@ -68,13 +69,8 @@ export async function saveAttendance(formData: FormData) {
             : "unknown",
       ),
     );
-  await notifyOwnersAttendanceSaved({
-    supabase,
-    classId: myClass.id,
-    batchId: batch,
-    sessionId: session,
-    date,
-    absent: entries.filter(entry => entry.status === 'absent').length,
-  });
+  // after(): the notification is sent once the teacher already has their answer, so saving never waits for it
+  const absent = entries.filter(entry => entry.status === 'absent').length;
+  after(() => notifyOwnersAttendanceSaved({ supabase, classId: myClass.id, batchId: batch, sessionId: session, date, absent }));
   redirect(back() + "&saved=1");
 }

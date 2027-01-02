@@ -129,9 +129,9 @@ select is_empty($$select c.relname from pg_class c join pg_namespace n on n.oid 
   'G9: anon holds no privilege on any table or sequence');
 
 select is_empty($$select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
-  where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('students', 'classes', 'profiles', 'push_subscriptions')
+  where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('students', 'classes', 'profiles', 'push_subscriptions', 'push_preferences')
     and not exists (select 1 from pg_attribute a where a.attrelid = c.oid and a.attname = 'class_id' and not a.attisdropped)$$,
-  'G10: every public table has class_id (reviewed exceptions: students, classes, profiles, push_subscriptions)');
+  'G10: every public table has class_id (reviewed exceptions: students, classes, profiles, push_subscriptions, push_preferences)');
 
 select is_empty($$select 1 where exists (
     select 1 from pg_policies where schemaname in ('public','private')

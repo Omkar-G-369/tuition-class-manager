@@ -9,7 +9,10 @@ import { SettingsLink } from '@/components/ui/SettingsLink';
 import { getMyClass } from '@/lib/classes/classes';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { NotificationToggle } from '@/components/NotificationToggle';
-import { savePushSubscription, removePushSubscription } from '@/actions/push-actions';
+import { savePushSubscription, removePushSubscription, setPushPreferences } from '@/actions/push-actions';
+import { PushSignOutForm } from '@/components/PushSignOutForm';
+import { prefsFromRow } from '@/lib/push/push-prefs';
+import { createClient } from '@/lib/supabase/server';
 import { getPushEnv } from '@/lib/push/push-config';
 
 export default async function MoreFeaturePage() {
@@ -25,6 +28,10 @@ export default async function MoreFeaturePage() {
   const myClass = await getMyClass();
   const notifications = await getTranslations('Notifications');
   const pushEnv = getPushEnv();
+  // my own row only (RLS); no row yet means "everything on"
+  const prefsRow = pushEnv && myClass
+    ? (await (await createClient()).from('push_preferences').select('attendance_saved, teacher_joined, assigned_to_you').maybeSingle()).data
+    : null;
 
   return (
     <>
@@ -32,8 +39,11 @@ export default async function MoreFeaturePage() {
       <PageContainer width="reading" className="page-enter gap-6">
         <PageIntro title={tabs('more')} description={myClass?.name} icon={<Settings2 className="size-6" />} />
         {pushEnv && <NotificationToggle vapidPublicKey={pushEnv.publicKey} save={savePushSubscription} remove={removePushSubscription}
+          savePrefs={setPushPreferences} role={myClass?.role === 'owner' ? 'owner' : 'teacher'} initialPrefs={prefsFromRow(prefsRow)}
           labels={{ title: notifications('title'), help: notifications('help'), enable: notifications('enable'), disable: notifications('disable'),
-            on: notifications('on'), off: notifications('off'), blocked: notifications('blocked'), unsupported: notifications('unsupported'), error: notifications('error') }} />}
+            on: notifications('on'), off: notifications('off'), blocked: notifications('blocked'), unsupported: notifications('unsupported'), error: notifications('error'),
+            prefsTitle: notifications('prefsTitle'), prefAttendance: notifications('prefAttendance'), prefJoined: notifications('prefJoined'),
+            prefAssigned: notifications('prefAssigned'), prefsError: notifications('prefsError') }} />}
         <SettingsLink href="/app/settings/parent-details" title={parentSettings('title')} description={parentSettings('intro')}
           icon={<Settings2 className="size-6" aria-hidden="true" />} />
         <SettingsLink href="/app/timetable" title={timetable(myClass?.role === 'teacher' ? 'myTitle' : 'title')} icon={<CalendarDays className="size-6" aria-hidden="true" />} />
@@ -59,12 +69,12 @@ export default async function MoreFeaturePage() {
             {common('account')}
           </h2>
           <SettingsLink href="/app/profile" title={profile('title')} icon={<UserRound className="size-6" aria-hidden="true" />} />
-          <form action={signOut} className="flex flex-wrap gap-2 border-t border-line pt-4">
+          <PushSignOutForm action={signOut} remove={removePushSubscription} className="flex flex-wrap gap-2 border-t border-line pt-4">
             <button className="tap focus-ring rounded-xl border border-line-strong bg-field px-4 py-2 font-medium text-ink"
               type="submit" name="scope" value="local">{t('signOut')}</button>
             <button className="tap focus-ring rounded-xl px-4 py-2 font-medium text-danger hover:bg-danger-tint"
               type="submit" name="scope" value="global">{t('signOutAll')}</button>
-          </form>
+          </PushSignOutForm>
         </Card>
       </PageContainer>
     </>
