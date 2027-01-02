@@ -77,7 +77,7 @@ export default async function StudentPage({ params, searchParams }: Props) {
             .eq("id", s.group_id)
             .maybeSingle()
         : null,
-      supabase
+      tab === "attendance" ? supabase
         .from("attendance")
         .select("on_date, session_id, status")
         .eq("class_id", myClass.id)
@@ -85,15 +85,15 @@ export default async function StudentPage({ params, searchParams }: Props) {
         .gte("on_date", start)
         .lte("on_date", end)
         .order("on_date", { ascending: false })
-        .limit(HISTORY_ROW_LIMIT + 1),
-      supabase
+        .limit(HISTORY_ROW_LIMIT + 1) : null,
+      tab === "attendance" && s.batch_id ? supabase
         .from("batch_sessions")
         .select("id, name")
-        .eq("class_id", myClass.id)
+        .eq("class_id", myClass.id).eq("batch_id", s.batch_id)
         .order("start_time")
-        .limit(200),
+        .limit(200) : null,
     ]);
-  if (marks.error || sessionList.error)
+  if (marks?.error || sessionList?.error)
     throw new Error("Could not load attendance");
   if (groupResult?.error) throw new Error("Could not load group");
   const canEdit =
@@ -102,7 +102,7 @@ export default async function StudentPage({ params, searchParams }: Props) {
     s.status !== "revoked";
   const batch: string | null = batchResult?.data?.name ?? null;
   const group: string | null = groupResult?.data?.name ?? null;
-  const allMarks = marks.data ?? [];
+  const allMarks = marks?.data ?? [];
   const truncated = allMarks.length > HISTORY_ROW_LIMIT;
   const groups = await getTranslations("Groups");
 
@@ -218,14 +218,14 @@ export default async function StudentPage({ params, searchParams }: Props) {
         <StudentProfileTabs
           initialTab={tab === "attendance" ? "attendance" : undefined}
           attendance={
-            <StudentAttendanceHistory
+            tab === "attendance" ? <StudentAttendanceHistory
               studentId={id}
               month={month}
               currentMonth={today.slice(0, 7)}
               rows={allMarks.slice(0, HISTORY_ROW_LIMIT)}
-              sessions={sessionList.data ?? []}
+              sessions={sessionList?.data ?? []}
               truncated={truncated}
-            />
+            /> : undefined
           }
         >
           <Card className="flex flex-col gap-5">

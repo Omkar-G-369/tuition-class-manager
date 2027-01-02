@@ -41,6 +41,7 @@
     "takeAttendance": "उपस्थिती घ्या",
     "manageSubjects": "विषय",
     "noSubjects": "आधी विषय जोडा, मग वेळापत्रक आखता येईल.",
+    "noSubjectsSlot": "स्लॉट तयार करण्यासाठी कृपया आधी एक विषय जोडा.",
     "weekFor": "{batch} चा आठवडा",
     "pickDays": "एक किंवा अधिक दिवस निवडा",
     "slotCount": "{count} तास",
@@ -146,6 +147,15 @@
     }
   },
   "Groups": {
+    "loading": "लोड होत आहे…",
+    "addStudents": "विद्यार्थी जोडा",
+    "assignTitle": "गटात विद्यार्थी जोडा",
+    "chooseBatch": "बॅच निवडा",
+    "noStudentsInBatch": "या बॅचमध्ये सक्रिय विद्यार्थी नाहीत.",
+    "assignStudents": "गटातील विद्यार्थी जतन करा",
+    "saving": "जतन होत आहे…",
+    "close": "बंद करा",
+    "creating": "तयार होत आहे…",
     "invalidSelection": "या क्लासमधील सक्रिय गट निवडा.",
     "title": "गट",
     "intro": "फिल्टर आणि हजेरीसाठी विद्यार्थ्यांचे गट तयार करा.",

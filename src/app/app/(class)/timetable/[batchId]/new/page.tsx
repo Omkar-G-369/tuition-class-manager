@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import { requireOwnerClass } from "@/lib/auth/authorized-class";
 import { parseUuid } from "@/lib/shared/ids";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { Button } from "@/components/ui/Button";
 import { createSlot } from "@/actions/timetable-actions";
 import { parseWeekday } from "@/lib/timetable/timetable-schemas";
+import { weekdayName } from "@/lib/timetable/timetable-view";
+import { Banner } from "@/components/ui/Banner";
+import { Plus } from "lucide-react";
 
 export default async function NewSlot({
   params,
@@ -67,12 +70,24 @@ export default async function NewSlot({
       profile.display_name,
     ]),
   );
+
+  const local = await getLocale();
+  const sub = await getTranslations("Subjects");
+
   const t = await getTranslations("Timetable"),
     day = parseWeekday((await searchParams).day) ?? 1;
   return (
     <>
       <AppHeader title={t("newSlot")} backHref={"/app/timetable/" + id} />
       <PageContainer width="reading">
+        {subjects.data.length === 0 && (
+          <Banner tone="warning" title={sub('title')}>
+            <p>{t('noSubjectsSlot')}</p>
+            <Button href="/app/subjects" variant="outline" size="sm" className="mt-3">
+              <Plus className="size-4" aria-hidden="true" />{sub('add')}
+            </Button>
+          </Banner>
+        )}
         <form
           action={createSlot}
           className="surface-card flex flex-col gap-4 p-4"
@@ -101,7 +116,7 @@ export default async function NewSlot({
             >
               {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                 <option key={n} value={n}>
-                  {n}
+                  {weekdayName(n, local)}
                 </option>
               ))}
             </select>

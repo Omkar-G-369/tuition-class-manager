@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import { BookOpen, ContactRound, Trash2, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
@@ -12,21 +13,30 @@ export function TeacherProfileTabs({ details, assignments, name, userId, removeA
   initialTab: 'details' | 'batches';
 }) {
   const t = useTranslations('Team');
+  const router = useRouter();
   const [tab, setTab] = useState<'details' | 'batches'>(initialTab);
   const [open, setOpen] = useState(false);
   const id = useId();
   const tabs = ['details', 'batches'] as const;
+  function selectTab(next: 'details' | 'batches') {
+    setTab(next);
+    if (next === 'batches' && initialTab !== 'batches') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'batches');
+      router.push(url.pathname + url.search, { scroll: false });
+    }
+  }
   return <div className="flex flex-col gap-5">
     <div role="tablist" aria-label={t('teacherProfile')} className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-field p-1">
       {tabs.map(key => {
         const Icon = key === 'details' ? ContactRound : BookOpen;
         return <button key={key} id={`${id}-${key}`} type="button" role="tab" aria-selected={tab === key}
-          aria-controls={`${id}-panel-${key}`} tabIndex={tab === key ? 0 : -1} onClick={() => setTab(key)}
+          aria-controls={`${id}-panel-${key}`} tabIndex={tab === key ? 0 : -1} onClick={() => selectTab(key)}
           onKeyDown={event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
             const next = event.key === 'Home' ? 'details' : event.key === 'End' ? 'batches' : key === 'details' ? 'batches' : 'details';
-            setTab(next);
+            selectTab(next);
             document.getElementById(`${id}-${next}`)?.focus();
           }}
           className={`focus-ring flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 py-2 text-center text-sm transition-colors motion-reduce:transition-none ${tab === key ? 'bg-surface font-bold text-brand shadow-sm' : 'font-medium text-ink-soft'}`}>

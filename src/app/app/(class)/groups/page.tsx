@@ -12,7 +12,6 @@ import {
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageContainer } from "@/components/ui/PageContainer";
 import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { FieldError } from "@/components/ui/FieldError";
@@ -37,21 +36,6 @@ export default async function GroupsPage({
     .order("name")
     .order("id");
   if (loadError) throw new Error("Could not load groups");
-  const { data: batches, error: batchError } = await supabase
-    .from("batches")
-    .select("id,name")
-    .eq("class_id", myClass.id)
-    .is("archived_at", null)
-    .order("name");
-  if (batchError) throw new Error("Could not load batches");
-  const { data: students, error: studentError } = await supabase
-    .from("enrollments")
-    .select("id,display_name,batch_id,group_id")
-    .eq("class_id", myClass.id)
-    .eq("status", "active")
-    .order("display_name")
-    .limit(500);
-  if (studentError) throw new Error("Could not load students");
   const rows = await Promise.all(
     (groups ?? []).map(async (group) => {
       const { count, error } = await supabase
@@ -110,8 +94,6 @@ export default async function GroupsPage({
               </div>
               <GroupStudentPicker
                 groupId={group.id}
-                batches={batches ?? []}
-                students={students ?? []}
                 labels={{
                   add: t("addStudents"),
                   title: t("assignTitle"),
@@ -120,6 +102,8 @@ export default async function GroupsPage({
                   save: t("assignStudents"),
                   saving: t("saving"),
                   close: t("close"),
+                  loading: t("loading"),
+                  error: t("errors.unknown"),
                 }}
               />
               <form action={renameGroup} className="flex flex-col gap-2">

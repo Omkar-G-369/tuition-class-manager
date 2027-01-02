@@ -19,7 +19,7 @@ import { parseSaved, parseTeacherFormError } from '@/lib/team/teacher-rules';
 import { removeTeacher, setTeacherBatches } from '@/actions/team-actions';
 
 export async function TeacherAssignments({ target, searchParams }: {
-  target: string; searchParams: { error?: string | string[]; saved?: string | string[] };
+  target: string; searchParams: { error?: string | string[]; saved?: string | string[]; tab?: string | string[] };
 }) {
   const { supabase, user } = await requireUser();
   const myClass = await getMyClass();
@@ -35,12 +35,13 @@ export async function TeacherAssignments({ target, searchParams }: {
   if (own?.error) throw new Error('Could not load profile');
   const profile = me ? own?.data : teacher?.profile;
   const name = profile?.display_name || (me ? t('myTeaching') : t('teacherN', { n: teacher?.number ?? 1 }));
-  const [batches, assignments] = await Promise.all([
+  const showBatches = searchParams.tab === 'batches' || !!searchParams.error || !!parseSaved(searchParams.saved);
+  const [batches, assignments] = showBatches ? await Promise.all([
     supabase.from('batches').select('id, name, archived_at').eq('class_id', myClass.id).order('name').order('id'),
     supabase.from('batch_assignments').select('batch_id').eq('class_id', myClass.id).eq('user_id', id),
-  ]);
-  if (batches.error || assignments.error) throw new Error('Could not load assignments');
-  const selected = new Set((assignments.data ?? []).map(a => a.batch_id));
+  ]) : [null, null];
+  if (batches?.error || assignments?.error) throw new Error('Could not load assignments');
+  const selected = new Set((assignments?.data ?? []).map(a => a.batch_id));
   const error = parseTeacherFormError(searchParams.error);
   const locale = await getLocale();
   const joined = teacher ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(teacher.created_at)) : null;
@@ -64,7 +65,7 @@ export async function TeacherAssignments({ target, searchParams }: {
     <input type="hidden" name="target" value={me ? 'me' : id} />
     {error && <FieldError id="assignment-error" message={t(error === 'not_allowed' ? 'revokeErrors.not_allowed' : 'revokeErrors.unknown')} />}
     {parseSaved(searchParams.saved) && <Banner tone="success">{t('savingComplete')}</Banner>}
-    {(batches.data ?? []).filter(b => !b.archived_at || selected.has(b.id)).map(b => (
+    {(batches?.data ?? []).filter(b => !b.archived_at || selected.has(b.id)).map(b => (
       <label key={b.id} className="flex items-center gap-3 rounded-xl border border-line bg-field p-3 text-ink">
         <Checkbox name="batchId" value={b.id} defaultChecked={selected.has(b.id)} />
         <span className="break-words">{b.name}</span>
@@ -83,7 +84,7 @@ export async function TeacherAssignments({ target, searchParams }: {
         </div>
       </section>
       <TeacherProfileTabs details={details} assignments={assignmentForm} name={name} userId={id}
-        initialTab={error || parseSaved(searchParams.saved) ? 'batches' : 'details'}
+        initialTab={showBatches ? 'batches' : 'details'}
         key={`${id}-${String(searchParams.saved ?? '')}-${String(searchParams.error ?? '')}`}
         removeAction={me ? undefined : removeTeacher} />
     </PageContainer>

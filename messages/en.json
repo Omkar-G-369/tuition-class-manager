@@ -41,6 +41,7 @@
     "takeAttendance": "Take attendance",
     "manageSubjects": "Subjects",
     "noSubjects": "Add a subject first, then you can plan the timetable.",
+    "noSubjectsSlot": "Please add a subject first to create a slot.",
     "weekFor": "Week of {batch}",
     "pickDays": "Choose one or more days",
     "slotCount": "{count} classes",
@@ -146,6 +147,15 @@
     }
   },
   "Groups": {
+    "loading": "Loading…",
+    "addStudents": "Add students",
+    "assignTitle": "Add students to group",
+    "chooseBatch": "Choose batch",
+    "noStudentsInBatch": "No active students in this batch.",
+    "assignStudents": "Save group members",
+    "saving": "Saving…",
+    "close": "Close",
+    "creating": "Creating…",
     "invalidSelection": "Choose an active group from this class.",
     "title": "Groups",
     "intro": "Organize students into groups for filtering and attendance.",

@@ -27,7 +27,6 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { GroupChips } from "@/components/groups/GroupChips";
 import { Banner } from "@/components/ui/Banner";
 import { FieldError } from "@/components/ui/FieldError";
-import { requireUser } from "@/lib/auth/auth";
 import { CopyDaySlots } from "@/components/timetable/CopyDaySlots";
 
 export default async function BatchTimetable({
@@ -42,16 +41,13 @@ export default async function BatchTimetable({
     error?: string | string[];
   }>;
 }) {
-  const [{ supabase, myClass }, { user }] = await Promise.all([
-    requireOwnerClass(),
-    requireUser(),
-  ]);
+  const { supabase, myClass } = await requireOwnerClass();
   const id = parseUuid((await params).batchId);
   if (!id) notFound();
   const q = await searchParams,
     t = await getTranslations("Timetable"),
     locale = await getLocale();
-  const [batch, slots, subjects, groups, sessions, owner, teachers] =
+  const [batch, slots, groups, sessions] =
     await Promise.all([
       supabase
         .from("batches")
@@ -71,12 +67,6 @@ export default async function BatchTimetable({
         .order("start_time")
         .limit(200),
       supabase
-        .from("subjects")
-        .select("id,name")
-        .eq("class_id", myClass.id)
-        .is("archived_at", null)
-        .order("name"),
-      supabase
         .from("student_groups")
         .select("id,name")
         .eq("class_id", myClass.id)
@@ -89,29 +79,21 @@ export default async function BatchTimetable({
         .eq("batch_id", id)
         .is("archived_at", null)
         .order("name"),
-      supabase
-        .from("profiles")
-        .select("user_id,display_name")
-        .eq("user_id", user.id)
-        .maybeSingle(),
-      supabase
-        .from("batch_assignments")
-        .select("user_id")
-        .eq("class_id", myClass.id)
-        .eq("batch_id", id),
     ]);
   if (!batch.data) notFound();
   if (
     batch.error ||
     slots.error ||
-    subjects.error ||
     groups.error ||
-    sessions.error ||
-    owner.error ||
-    teachers.error
+    sessions.error
   )
     throw new Error("Could not load timetable");
-  const teacherIds = [...new Set((teachers.data ?? []).map((row) => row.user_id))];
+  const teacherIds = [...new Set((slots.data ?? []).flatMap((slot) => slot.teacher_id ? [slot.teacher_id] : []))];
+  const subjectIds = [...new Set((slots.data ?? []).map(slot => slot.subject_id))];
+  const { data: subjects, error: subjectError } = subjectIds.length
+    ? await supabase.from("subjects").select("id,name").eq("class_id", myClass.id).in("id", subjectIds)
+    : { data: [], error: null };
+  if (subjectError) throw new Error("Could not load timetable");
   const { data: teacherProfiles, error: profilesError } = teacherIds.length
     ? await supabase.from("profiles").select("user_id,display_name").in("user_id", teacherIds)
     : { data: [], error: null };
@@ -124,12 +106,11 @@ export default async function BatchTimetable({
     day = pickDay(q.day, today),
     days = daysWithSlots(visible),
     sourceDays = daysWithSlots(raw),
-    sn = new Map((subjects.data ?? []).map((s) => [s.id, s.name])),
+    sn = new Map((subjects ?? []).map((s) => [s.id, s.name])),
     gn = new Map((groups.data ?? []).map((g) => [g.id, g.name])),
     sess = new Map((sessions.data ?? []).map((s) => [s.id, s.name]));
   const names = new Map<string, string>();
   for (const profile of teacherProfiles ?? []) names.set(profile.user_id, profile.display_name);
-  if (owner.data) names.set(owner.data.user_id, owner.data.display_name);
   const now = istNow(new Date()),
     error = parseTimetableError(q.error);
   return (
